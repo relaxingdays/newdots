@@ -18,13 +18,22 @@ let
   bins = r.binaries pkgs;
   idx = n: lib.lists.findFirstIndex (x: x == n) (-1) r.enabledNames;
   ordered = deps: name: lib.all (d: (idx d) < (idx name)) deps;
+
+  # Synthetic fixture exercising the disabled-exclusion path (the real registry
+  # has every feature enabled, so it cannot test exclusion on its own).
+  synFeatures = {
+    on  = { enable = true;  packages = e: [ ]; binaries = p: [ p.git ]; };
+    off = { enable = false; packages = e: [ ]; binaries = p: [ p.nixd ]; };
+  };
+  synBins = (import ${DIR}/features/resolve.nix { inherit lib; features = synFeatures; }).binaries pkgs;
 in
   assert ordered [ "eglot" "treesit" ] "lang-nix";
   assert ordered [ "eglot" "treesit" ] "lang-typst";
   assert ordered [ "org" ] "org-roam";
   assert ordered [ "org" ] "org-typst";
   assert (lib.count (x: x == "typst") bins) == 1;   # dedup: shared typst -> one entry
-  assert !(builtins.elem "px-disabled" bins);        # only enabled contribute
+  assert (builtins.elem "git" synBins);              # enabled feature contributes
+  assert !(builtins.elem "nixd" synBins);            # disabled feature excluded
   "resolver checks passed"
 EOF
 

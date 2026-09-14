@@ -15,6 +15,10 @@
   :init
   (setq org-directory (expand-file-name "~/org/"))
   :config
+  ;; Ensure the notes directory exists so capture/agenda don't error on a fresh
+  ;; machine (mirrors the org-roam feature's directory handling).
+  (unless (file-directory-p org-directory)
+    (make-directory org-directory t))
   (setq org-default-notes-file (expand-file-name "inbox.org" org-directory)
         org-agenda-files (list org-directory)
         org-todo-keywords

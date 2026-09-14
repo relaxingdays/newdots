@@ -16,8 +16,7 @@
 
 ;; `magit-status' is autoloaded, so this bind does not force Magit to load.
 (with-eval-after-load 'init-evil
-  (my/leader-def
-    "g" '(magit-status :which-key "magit")))
+  (my/leader-set "g" #'magit-status "magit"))
 
 (provide 'init-magit)
 ;;; init-magit.el ends here

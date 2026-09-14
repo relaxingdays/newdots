@@ -18,8 +18,7 @@
   (setq dirvish-attributes '(file-size subtree-state)))
 
 (with-eval-after-load 'init-evil
-  (my/leader-def
-    "d" '(dirvish :which-key "dirvish")))
+  (my/leader-set "d" #'dirvish "dirvish"))
 
 (provide 'init-dired)
 ;;; init-dired.el ends here

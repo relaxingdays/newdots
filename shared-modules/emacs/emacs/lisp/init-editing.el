@@ -21,7 +21,9 @@
 (setq case-fold-search t
       search-upper-case t)            ; upper-case char in query -> case-sensitive
 
-;; No code folding enabled by default (folds stay off until a mode opts in).
+;; No code folding is enabled by default (no hs-minor-mode / outline folding is
+;; turned on here; folds stay off until a mode opts in).  Long lines wrap rather
+;; than truncate.
 (setq-default truncate-lines nil)
 
 ;; On-save niceties.

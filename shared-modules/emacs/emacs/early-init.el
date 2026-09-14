@@ -32,5 +32,13 @@
 (setq inhibit-startup-screen t)
 (setq frame-inhibit-implied-resize t)
 
+;; Reduce flash-of-unstyled-frame: paint the initial frame in the default
+;; theme's (Catppuccin Mocha) base colors *before* it is displayed.  The full
+;; theme is applied later by the `appearance' feature during init.  These match
+;; catppuccin-mocha `base'/`text'; if the appearance feature is disabled or a
+;; different theme is chosen, this only affects the very first frame's backdrop.
+(push '(background-color . "#1e1e2e") default-frame-alist)
+(push '(foreground-color . "#cdd6f4") default-frame-alist)
+
 (provide 'early-init)
 ;;; early-init.el ends here

@@ -67,12 +67,10 @@
 ;; commands are autoloaded, so binding them here does not force a load.  Requires
 ;; the ripgrep binary (declared in features/completion.nix) for `consult-ripgrep'.
 (with-eval-after-load 'init-evil
-  (my/leader-def
-    "f"  '(:ignore t        :which-key "find")
-    "ff" '(project-find-file :which-key "find file")
-    "fg" '(consult-ripgrep   :which-key "grep")
-    "fb" '(consult-buffer     :which-key "buffers")
-    "ft" '(consult-imenu      :which-key "symbols")))
+  (my/leader-set "ff" #'project-find-file "find file")
+  (my/leader-set "fg" #'consult-ripgrep "grep")
+  (my/leader-set "fb" #'consult-buffer "buffers")
+  (my/leader-set "ft" #'consult-imenu "symbols"))
 
 (provide 'init-completion)
 ;;; init-completion.el ends here

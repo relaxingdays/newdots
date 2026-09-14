@@ -24,3 +24,7 @@ Notes:
 - appearance: all theme families installed; catppuccin-mocha default.
 - Deferred to `home-manager switch`: `rg` on PATH, GUI `vertico-posframe` floating
   behavior, flash-free early theme application in a real frame.
+- Post-`/ck:check` fixes: leader binds now go through `my/leader-set` (function,
+  compile-safe) instead of the `my/leader-def` macro (F-001); early-init pre-paints
+  the initial frame in catppuccin-mocha base colors to mitigate flash (F-003, R4
+  AC4 reworded). T-004 AC4 now met via the early-init mitigation.

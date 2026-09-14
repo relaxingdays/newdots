@@ -25,8 +25,7 @@
 
 ;; `typst-preview-mode' is autoloaded, so this bind does not force a load.
 (with-eval-after-load 'init-evil
-  (my/leader-def
-    "p" '(typst-preview-mode :which-key "typst preview")))
+  (my/leader-set "p" #'typst-preview-mode "typst preview"))
 
 (provide 'init-lang-typst)
 ;;; init-lang-typst.el ends here

@@ -83,7 +83,7 @@ modeline, relative line numbers, current-line highlight, and delimiter coloring.
 - [ ] Enabled closure includes `epkgs.ef-themes`, `epkgs.doom-themes`, `epkgs.catppuccin-theme`, `epkgs.doom-modeline`, and `epkgs.rainbow-delimiters`; `modus-themes` is available (built into Emacs 30).
 - [ ] `init-appearance` loads without error and `(provide 'init-appearance)`.
 - [ ] `catppuccin-mocha` is the active theme after startup (`custom-enabled-themes` contains the Catppuccin theme with the mocha flavor).
-- [ ] The theme is applied early enough to avoid a flash-of-unstyled-frame (theme load happens in early startup / before the first frame is displayed).
+- [ ] Flash-of-unstyled-frame is mitigated: the initial frame's background/foreground are pre-painted to the default theme's base colors in `early-init.el` (before the first frame is displayed), and the full theme is applied by this feature during init. (Loading the *full* theme in early-init is deferred to the in-store-symlink endgame — see nix-integration R4 — because feature modules are gated/loaded during init, not early-init.)
 - [ ] Only the active variant is *loaded*; the other families are installed and available to `load-theme` but not enabled at startup.
 - [ ] `doom-modeline-mode` is active.
 - [ ] Line numbers are displayed relative (`display-line-numbers-mode` with `display-line-numbers` set to `relative`).
@@ -121,3 +121,10 @@ open it at the current directory.
 
 ## Changelog
 - 2026-09-14: Initial draft (completion, editing, evil, appearance, dired).
+
+## Changes
+- 2026-09-14: Reworded R4 AC4 (flash-of-unstyled-frame) to match the achievable
+  implementation — early-init frame-color pre-paint + full theme applied during
+  init — after inspection found the original "load theme before first frame"
+  wording unachievable within a feature module gated/loaded at init time
+  (finding F-003). Full-theme-in-early-init noted as the in-store endgame.

@@ -23,8 +23,9 @@
 ;; use-package is built into Emacs 29+; feature modules use it freely.  Packages
 ;; are Nix-managed, so never let use-package invoke package.el.
 (require 'use-package)
-(setq use-package-always-ensure nil
-      package-enable-at-startup nil)
+;; Nix owns packages; never let use-package call package.el.
+;; (package-enable-at-startup is set in early-init.el, the only place it matters.)
+(setq use-package-always-ensure nil)
 
 ;; Load Customize's isolated file if present (it must never write into init.el).
 (when (and custom-file (file-exists-p custom-file))
