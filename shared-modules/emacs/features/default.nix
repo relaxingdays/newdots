@@ -5,12 +5,38 @@
 # not part of the registry (and thus never enabled or loaded).
 #
 # To add a feature (two edits total):
-#   1. Create features/<name>.nix          ({ enable; deps ? []; packages; })
-#   2. Add `<name> = import ./<name>.nix;`  to the list below
+#   1. Create features/<name>.nix
+#   2. Add `<name> = import ./<name>.nix;` to the list below
+#
+# Feature file schema (features/<name>.nix):
+#   enable   : bool                 -- whether this feature is active
+#   deps     : [ "<feature-name>" ] -- feature names this one requires (default [])
+#   packages : epkgs: [ ... ]       -- Emacs packages Nix installs when enabled
+#   binaries : pkgs:  [ ... ]       -- non-Emacs binaries (LSP servers, CLI tools),
+#                                      optional; default []; deduplicated across
+#                                      enabled features into home.packages
 #
 # The attribute name MUST match the filename and the Elisp module
 # lisp/init-<name>.el.
 {
-  example-a = import ./example-a.nix;
-  example-b = import ./example-b.nix;
+  # Foundation
+  completion = import ./completion.nix;
+  editing = import ./editing.nix;
+  evil = import ./evil.nix;
+  appearance = import ./appearance.nix;
+  dired = import ./dired.nix;
+
+  # Programming
+  eglot = import ./eglot.nix;
+  treesit = import ./treesit.nix;
+  magit = import ./magit.nix;
+  devshell = import ./devshell.nix;
+  lang-nix = import ./lang-nix.nix;
+  lang-elisp = import ./lang-elisp.nix;
+  lang-typst = import ./lang-typst.nix;
+
+  # Note-taking
+  org = import ./org.nix;
+  org-roam = import ./org-roam.nix;
+  org-typst = import ./org-typst.nix;
 }

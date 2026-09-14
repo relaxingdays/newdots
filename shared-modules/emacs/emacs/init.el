@@ -20,6 +20,12 @@
 ;; Always-on, non-opinionated baseline (UTF-8, backups, custom-file path).
 (require 'core-defaults)
 
+;; use-package is built into Emacs 29+; feature modules use it freely.  Packages
+;; are Nix-managed, so never let use-package invoke package.el.
+(require 'use-package)
+(setq use-package-always-ensure nil
+      package-enable-at-startup nil)
+
 ;; Load Customize's isolated file if present (it must never write into init.el).
 (when (and custom-file (file-exists-p custom-file))
   (load custom-file nil 'nomessage))
