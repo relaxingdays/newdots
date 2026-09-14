@@ -40,6 +40,21 @@ Use `lisp/init-example-a.el` and `lisp/init-example-b.el` as templates.
 2. Create `features/<feature>.nix` (`{ enable; deps ? []; packages; }`) and add
    `<feature>` to the manual imports list in `features/default.nix`.
 
-Toggling `enable` / `deps` / `packages` requires `home-manager switch` (it
-changes packages). Editing a module's *body* does not — the files are
-out-of-store symlinks.
+## Live editing vs. rebuild
+
+- **No rebuild needed** — editing the *body* of `init.el`, `early-init.el`, or
+  any `lisp/*.el`. These are out-of-store symlinks; changes take effect on the
+  next Emacs start.
+- **Rebuild needed** (`home-manager switch`) — toggling a feature's `enable`,
+  changing its `deps`, or changing its `packages`. Each is a package/graph
+  change: Nix must re-resolve the closure and regenerate `enabled-features.el`.
+
+**Future direction (not yet implemented):** the endgame is to switch to a fully
+*in-store* symlink with home-manager owning `~/.config/emacs` outright. At that
+point body edits would also require a rebuild, but home-manager could mix
+generated and copied files without the per-piece symlink dance used today.
+
+## Verifying
+
+`scripts/check-load.sh` boots a fresh `emacs --batch` against this config and
+byte-compiles every file with warnings treated as errors.

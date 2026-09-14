@@ -8,6 +8,6 @@ last_edited: "2026-09-14"
 ## Build Sites
 | Site | File | Tasks | Done | Status |
 |------|------|-------|------|--------|
-| Scaffolding (config-core + nix-integration) | build-site.md | 12 | 0 | Ready |
+| Scaffolding (config-core + nix-integration) | build-site.md | 12 | 12 | Done |
 
-Run `/ck:make` to start building.
+All tasks complete. Run `/ck:check` for gap analysis + peer review.
