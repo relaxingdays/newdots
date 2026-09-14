@@ -59,13 +59,32 @@ changing the feature graph does.
 - [ ] Future direction noted (not implemented): endgame is to switch to a fully in-store symlink with home-manager owning `~/.config/emacs`.
 **Dependencies:** R3
 
+### R5: Non-Emacs binary declaration & resolution
+**Description:** The feature schema gains an **optional** `binaries` field so a
+feature can declare the non-Emacs binaries it needs (LSP servers, CLI tools). The
+resolver collects `binaries` across the **same enabled + dependency-closure set**
+used for `packages` into one deduplicated result the module exposes for
+`home.packages`. This lets features that shell out (grep, git, LSP servers, typst)
+declare their runtime tools declaratively, right next to their Emacs packages.
+**Acceptance Criteria:**
+- [ ] A feature file may include an optional `binaries = pkgs: [ <nixpkgs packages> ]` field; when omitted it defaults to the empty list (equivalent to `pkgs: [ ]`).
+- [ ] Only enabled features (the identical enabled+dep-closure set used for `packages` in R2) contribute binaries; disabled features contribute nothing.
+- [ ] A feature that declares no `binaries` contributes nothing to the resolved result (adding such a feature does not change the output).
+- [ ] The resolver exposes a single combined result (e.g. `resolved.binaries`) that is either a function `pkgs: [ ... ]` or an already-resolved list, consistent with how `packages` is exposed in R2.
+- [ ] The combined result is **deduplicated** (a binary declared by two enabled features appears once).
+- [ ] The exposed result is suitable for `home.packages` in `home.nix` (adding it makes the declared binaries available on `PATH` after activation).
+**Dependencies:** R1, R2
+
 ## Out of Scope
 - Real feature packages and the *contents* of any `init-<feature>.el` (that is config-core's convention plus later feature kits).
+- *Which* specific binaries each feature needs — those are declared by the feature kits (foundation, programming, note-taking); this kit only defines the schema field and resolution.
 - Emacs behavior/defaults (see config-core R4).
 - Implementing the in-store-symlink endgame.
 
 ## Cross-References
 - See also: [cavekit-config-core.md](cavekit-config-core.md) — its loader (R2) consumes the ordered list emitted here (R2/R3); the `emacs/` subdir is the shared config root.
+- See also: [cavekit-foundation.md](cavekit-foundation.md), [cavekit-programming.md](cavekit-programming.md), [cavekit-notetaking.md](cavekit-notetaking.md) — feature kits that populate the registry (R1) and declare `binaries` (R5) resolved here.
 
 ## Changelog
 - 2026-09-14: Initial draft.
+- 2026-09-14: Added R5 (optional `binaries` schema field + deduplicated enabled-only resolution for `home.packages`); added cross-references to the feature kits (foundation, programming, note-taking).
