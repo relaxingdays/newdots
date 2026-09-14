@@ -7,4 +7,16 @@ Implements:
 
 Build tasks: T-006, T-007, T-008, T-009 (build-site.md)
 
-Layout: `<name>.nix` = one feature (`{ enable; deps ? []; packages; }`); `default.nix` = manual imports list; `resolve.nix` = pure resolver (filter, strict dep validation, `lib.toposort`, package union, ordered list text). `<name>` matches ../emacs/lisp/init-<name>.el.
+Layout: `<name>.nix` = one feature (`{ enable; deps ? []; packages; binaries ? pkgs: []; }`); `default.nix` = manual imports list; `resolve.nix` = pure resolver (filter, strict dep validation, `lib.toposort`, package union, binary union+dedup, ordered list text). `<name>` matches ../emacs/lisp/init-<name>.el.
+
+## R5 binaries + feature set (build-site-features.md)
+
+- cavekit-nix-integration.md R5: optional `binaries = pkgs: [...]` per feature;
+  `resolve.nix` unions + dedups across enabled features into `resolved.binaries`,
+  wired to `home.packages` in ../default.nix. Build tasks: T-001, T-018.
+  Guarded by `../scripts/check-resolver.sh` (toposort + dedup asserts).
+- 15 registered features: `completion, editing, evil, appearance, dired`
+  (foundation); `eglot, treesit, magit, devshell, lang-nix, lang-elisp, lang-typst`
+  (programming); `org, org-roam, org-typst` (notetaking).
+- Binaries declared: ripgrep (completion), git (magit), direnv (devshell),
+  nixd (lang-nix), tinymist+typst (lang-typst), typst (org-typst; deduped).

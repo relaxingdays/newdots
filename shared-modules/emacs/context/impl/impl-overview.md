@@ -6,8 +6,22 @@ last_edited: "2026-09-14"
 # Implementation Overview
 
 ## Domain Status
-| Domain | Tasks Done | Tasks Total | Status |
-|--------|-----------|-------------|--------|
-| devshell | 2 | 2 | Done |
-| config-core | 6 | 6 | Done |
-| nix-integration | 6 | 6 | Done |
+| Domain | Tasks Done | Tasks Total | Status | Build site |
+|--------|-----------|-------------|--------|-----------|
+| devshell | 2 | 2 | Done | build-site.md |
+| config-core | 6 | 6 | Done | build-site.md |
+| nix-integration (R1–R4) | 6 | 6 | Done | build-site.md |
+| nix-integration (R5 binaries) | 2 | 2 | Done | build-site-features.md (T-001, T-018) |
+| foundation | 6 | 6 | Done | build-site-features.md |
+| programming | 7 | 7 | Done | build-site-features.md |
+| notetaking | 3 | 3 | Done | build-site-features.md |
+
+## Notes
+- build-site-features.md: 18/18 tasks complete. 15 feature modules
+  (`features/<name>.nix` + `emacs/lisp/init-<name>.el`) + R5 binary resolution.
+- Sandbox-verified: Nix parse (all), resolver toposort + package union + binary
+  dedup (single typst), clean core `emacs --batch` load, package-free lint of all
+  15 feature modules (parens/lexical-binding/provide).
+- Full verification (LSP sessions, PATH binaries, GUI posframe, PDF export, live
+  preview, theme flash) requires `home-manager switch` on the real machine — see
+  per-domain impl files' "Deferred" notes.

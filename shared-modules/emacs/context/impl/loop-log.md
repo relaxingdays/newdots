@@ -19,3 +19,32 @@ Build site: context/plans/build-site.md
 - T-011: clean-load verification — DONE. Files: scripts/check-load.sh. Run P. Removed leftover lisp/keybinding.el.
 - T-012: live-edit doc — DONE. Files: emacs/README.md.
 - ALL 12 tasks complete. Build done.
+
+## Build site: context/plans/build-site-features.md (15 features + R5)
+
+### Iteration 3 — 2026-09-14 (Wave 1, Tier 0)
+- T-001: R5 resolver binaries+dedup+home.packages — DONE. resolve.nix, default.nix. Nix eval P (enabled-only, optional-empty, dedup).
+- T-002: evil + shared SPC leader-definer — DONE. features/evil.nix, init-evil.el. Lint P.
+- T-003: editing (project/which-key/pairs + 2-space/smartcase) — DONE. editing.nix, init-editing.el. Lint P.
+- T-004: appearance (all themes, catppuccin-mocha, modeline, rel numbers) — DONE. appearance.nix, init-appearance.el. Lint P.
+- T-005: completion core (vertico stack + posframe) — DONE. completion.nix, init-completion.el. Lint P.
+- T-006: eglot base (corfu routing) — DONE. eglot.nix, init-eglot.el. Lint P.
+- T-007: treesit (Nix grammars + ts remap) — DONE. treesit.nix, init-treesit.el. Lint P.
+- T-008: lang-elisp conventions — DONE. lang-elisp.nix, init-lang-elisp.el. Lint P.
+- T-009: org base (capture/agenda/todo) — DONE. org.nix, init-org.el. Lint P.
+- Registry rewritten (15 features, examples removed). check-load.sh: strict core compile + package-free feature lint. Clean load P, core byte-compile P (0 warn). Tier gate: codex CLI flag mismatch (--approval-mode removed) → skipped.
+
+### Iteration 4 — 2026-09-14 (Wave 2, Tier 1)
+- T-010: completion leader SPC ff/fg/fb/ft + ripgrep — DONE. init-completion.el, completion.nix. Lint P.
+- T-011: dired (dirvish + SPC d) — DONE. dired.nix, init-dired.el. Lint P.
+- T-012: magit (git binary + SPC g) — DONE. magit.nix, init-magit.el. Lint P.
+- T-013: devshell (envrc/direnv buffer-local) — DONE. devshell.nix, init-devshell.el. Lint P.
+- T-014: lang-nix (nix-ts-mode + nixd) — DONE. lang-nix.nix, init-lang-nix.el. Lint P.
+- T-015: lang-typst (typst-ts-mode + tinymist + preview + SPC p) — DONE. lang-typst.nix, init-lang-typst.el. Lint P.
+- T-016: org-roam (SQLite backlinks + autosync) — DONE. org-roam.nix, init-org-roam.el. Lint P.
+- T-017: org-typst (ox-typst export) — DONE. org-typst.nix, init-org-typst.el. Lint P.
+- All 15 feature modules lint clean.
+
+### Iteration 5 — 2026-09-14 (Wave 3, Tier 2)
+- T-018: R5 dedup validation (lang-typst + org-typst → single typst) — DONE. scripts/check-resolver.sh. Nix eval P (typst count == 1, ordering asserts P).
+- ALL 18 tasks complete. Build done. Full runtime verification pending `home-manager switch`.
