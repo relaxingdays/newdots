@@ -1,4 +1,4 @@
-{ inputs, config, self, lib, ... }:
+{ inputs, config, self, lib, pkgs, ... }:
 let
   # Feature registry (manual imports) + pure resolver (filter, validate, order).
   features = import ./features;
@@ -18,6 +18,11 @@ in
     # Union of enabled features' packages, declaratively (Nix-managed).
     extraPackages = epkgs: resolved.packages epkgs;
   };
+
+  # Non-Emacs binaries (LSP servers, CLI tools) declared by enabled features via
+  # their `binaries` field, deduplicated. Merges with any other module's
+  # home.packages. Toggling a feature that declares binaries requires a rebuild.
+  home.packages = resolved.binaries pkgs;
 
   # Per-piece out-of-store symlinks: editing these files takes effect without a
   # home-manager rebuild (live-edit). A whole-directory symlink is NOT used
