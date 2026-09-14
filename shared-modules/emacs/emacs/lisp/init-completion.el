@@ -61,5 +61,18 @@
   (when (display-graphic-p)
     (vertico-posframe-mode 1)))
 
+;; --- Leader keys (T-010) -----------------------------------------------------
+;; Project navigation mirroring the user's Telescope binds.  Registered only when
+;; the Evil leader-definer is present, via `init-evil'; no-ops without evil.  The
+;; commands are autoloaded, so binding them here does not force a load.  Requires
+;; the ripgrep binary (declared in features/completion.nix) for `consult-ripgrep'.
+(with-eval-after-load 'init-evil
+  (my/leader-def
+    "f"  '(:ignore t        :which-key "find")
+    "ff" '(project-find-file :which-key "find file")
+    "fg" '(consult-ripgrep   :which-key "grep")
+    "fb" '(consult-buffer     :which-key "buffers")
+    "ft" '(consult-imenu      :which-key "symbols")))
+
 (provide 'init-completion)
 ;;; init-completion.el ends here
