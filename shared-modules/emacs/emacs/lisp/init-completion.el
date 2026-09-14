@@ -16,7 +16,7 @@
 
 (use-package vertico
   :ensure nil
-  :init (vertico-mode 1))
+  :config (vertico-mode 1))
 
 (use-package orderless
   :ensure nil
@@ -27,7 +27,7 @@
 
 (use-package marginalia
   :ensure nil
-  :init (marginalia-mode 1))
+  :config (marginalia-mode 1))
 
 (use-package corfu
   :ensure nil
@@ -35,6 +35,7 @@
   (setq corfu-auto t
         corfu-cycle t
         corfu-auto-prefix 2)
+  :config
   (global-corfu-mode 1))
 
 (use-package cape

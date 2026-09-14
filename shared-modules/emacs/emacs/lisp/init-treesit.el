@@ -10,6 +10,9 @@
 
 ;;; Code:
 
+;; treesit is built-in but not preloaded; `treesit-ready-p' below needs it.
+(require 'treesit)
+
 ;; Richest tree-sitter font-lock.
 (setq treesit-font-lock-level 4)
 

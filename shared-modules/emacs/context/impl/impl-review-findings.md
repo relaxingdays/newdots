@@ -16,6 +16,19 @@ last_edited: "2026-09-14"
 | F-007: org-roam autosync activates on first roam command, not startup | P3 | emacs/lisp/init-org-roam.el | ACCEPTED (idiomatic `:commands` defer; enabling triggers full sync) |
 | F-008: typst-ts-mode/typst-preview/ox-typst epkgs attrs unverified without real eval | P3 (low conf) | features/lang-typst.nix, features/org-typst.nix | OPEN — pre-`home-manager switch` checklist |
 
+## Post-`home-manager switch` runtime fixes (first real activation)
+| Finding | Severity | File | Status |
+|---------|----------|------|--------|
+| F-009: `global-corfu-mode`/`vertico-mode`/`marginalia-mode` called in `:init` (before package load) → void | P1 | emacs/lisp/init-completion.el | FIXED (moved to `:config`) |
+| F-010: `dirvish-override-dired-mode` called in `:init` → void | P1 | emacs/lisp/init-dired.el | FIXED (moved to `:config`) |
+| F-011: `treesit-ready-p` used without `(require 'treesit)` → void | P1 | emacs/lisp/init-treesit.el | FIXED (added require; verified via batch load) |
+
+Root cause (F-009..F-011): mode-enabling / library functions were called in `:init`
+or at top level before the owning library was loaded. Rule applied: enable global
+modes in `:config` (runs after the package is required); `(require)` built-in libs
+whose functions are used at load time. These files are out-of-store symlinks, so the
+fix is live on next Emacs start — no `home-manager switch` needed.
+
 ## Notes
 - F-001 fix: `init-evil` now exposes `my/leader-set` (a **function**, built on the
   autoloaded `general-define-key` macro). Feature modules call the function, so no

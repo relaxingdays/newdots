@@ -13,9 +13,8 @@
 
 (use-package dirvish
   :ensure nil
-  :init (dirvish-override-dired-mode 1)
-  :config
-  (setq dirvish-attributes '(file-size subtree-state)))
+  :init (setq dirvish-attributes '(file-size subtree-state))
+  :config (dirvish-override-dired-mode 1))
 
 (with-eval-after-load 'init-evil
   (my/leader-set "d" #'dirvish "dirvish"))
