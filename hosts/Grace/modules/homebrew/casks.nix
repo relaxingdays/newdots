@@ -9,6 +9,7 @@
       "shottr"
       "ubersicht"
       "raycast"
+      "hammerspoon"
 
       #Development
       "intellij-idea"
@@ -18,6 +19,7 @@
 
       #Productivity
       "zoom"
+      "notion"
 
       #Utility
       "balenaetcher"
@@ -28,21 +30,27 @@
       "calibre"
       "gimp"
       "obs"
+      "vrew"
 
       #Privacy
       "mullvad-vpn"
 
       #Music prod
       "ableton-live-standard"
+      "reaper"
       "spitfire-audio"
       "splice"
       "plugdata"
       "izotope-product-portal"
       "blackhole-64ch"
       "ik-product-manager"
+      "kilohearts-installer"
 
       #Another Chromium browser (just in case)
       "helium-browser"
+
+      #Research (EE)
+      "zotero"
     ];
   };
 }

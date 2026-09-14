@@ -8,6 +8,7 @@
       pylsp.enable = true;
       tailwindcss.enable = true;
       oxlint.enable = true;
+      sourcekit.enable = true;
 		};
 	};
 }

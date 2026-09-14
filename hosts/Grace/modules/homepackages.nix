@@ -8,6 +8,8 @@
     sioyek
     jdk8
     qbittorrent
+    openutau
+    anki-bin
     (nerd-fonts.jetbrains-mono)
   ];
 }

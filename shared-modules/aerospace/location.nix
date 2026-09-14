@@ -47,6 +47,10 @@
         "if".app-id = "org.qbittorrent.qBittorrent";
         run = [ "move-node-to-workspace t" ];
       }
+      {
+        "if".app-id = "notion.id";
+        run = [ "move-node-to-workspace n" ];
+      }
     ];
   };
 }

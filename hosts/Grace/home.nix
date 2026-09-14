@@ -18,8 +18,11 @@
     ../../shared-modules/tmux
     ../../shared-modules/emacs
     ../../shared-modules/nixcord
+    ../../shared-modules/vscodium
+    ../../shared-modules/btop
     #./modules/mullvad.nix
     ./modules/homepackages.nix
     ./modules/fastfetch.nix
+    #./modules/sketchybar
 	];
 }
