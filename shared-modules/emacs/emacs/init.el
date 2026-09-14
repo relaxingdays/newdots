@@ -25,9 +25,10 @@
   (load custom-file nil 'nomessage))
 
 ;; --- Enabled feature modules -------------------------------------------------
-;; The module loader (init-loader) reads the Nix-generated, dependency-ordered
-;; enabled-features list and `require's each `init-<feature>'.  Wired in a later
-;; build step.
+;; The module loader reads the Nix-generated, dependency-ordered enabled-features
+;; list and `require's each `init-<feature>' in order.
+(require 'init-loader)
+(my/load-enabled-features)
 ;; -----------------------------------------------------------------------------
 
 (provide 'init)
