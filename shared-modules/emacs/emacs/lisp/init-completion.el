@@ -71,7 +71,10 @@
   (my/leader-set "ff" #'project-find-file "find file")
   (my/leader-set "fg" #'consult-ripgrep "grep")
   (my/leader-set "fb" #'consult-buffer "buffers")
-  (my/leader-set "ft" #'consult-imenu "symbols"))
+  (my/leader-set "ft" #'consult-imenu "symbols")
+  (my/leader-set "fr" #'consult-recent-file "recent")
+  (my/leader-set "fl" #'consult-line "line")
+  (my/leader-set "bb" #'consult-buffer "buffers"))
 
 (provide 'init-completion)
 ;;; init-completion.el ends here

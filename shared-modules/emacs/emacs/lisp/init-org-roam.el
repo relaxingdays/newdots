@@ -25,5 +25,14 @@
     (make-directory org-roam-directory t))
   (org-roam-db-autosync-mode 1))
 
+;; +notes leader group.  The org-roam commands are autoloaded (`:commands' above),
+;; so these binds do not force org-roam to load.  No-ops without evil.
+(with-eval-after-load 'init-evil
+  (my/leader-set "nf" #'org-roam-node-find "find")
+  (my/leader-set "ni" #'org-roam-node-insert "insert")
+  (my/leader-set "nc" #'org-roam-capture "capture")
+  (my/leader-set "nt" #'org-roam-dailies-capture-today "today")
+  (my/leader-set "nb" #'org-roam-buffer-toggle "backlinks"))
+
 (provide 'init-org-roam)
 ;;; init-org-roam.el ends here

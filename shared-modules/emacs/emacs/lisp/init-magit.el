@@ -1,10 +1,10 @@
 ;;; init-magit.el --- Git porcelain (Magit) -*- lexical-binding: t; -*-
 
 ;;; Commentary:
-;; Magit, with `SPC g' -> `magit-status'.  The leader bind is registered via
-;; `init-evil' only when the leader-definer is present, so this module loads
-;; cleanly without evil (Magit is still usable via M-x).  Requires the git binary
-;; (declared in features/magit.nix).
+;; Magit under the `SPC g' +git group: `gg' status, `gb' blame, `gl' log.  The
+;; binds are registered via `init-evil' only when the leader-definer is present,
+;; so this module loads cleanly without evil (Magit is still usable via M-x).
+;; Requires the git binary (declared in features/magit.nix).
 
 ;;; Code:
 
@@ -14,9 +14,11 @@
   :ensure nil
   :defer t)
 
-;; `magit-status' is autoloaded, so this bind does not force Magit to load.
+;; Magit commands are autoloaded, so these binds do not force Magit to load.
 (with-eval-after-load 'init-evil
-  (my/leader-set "g" #'magit-status "magit"))
+  (my/leader-set "gg" #'magit-status "status")
+  (my/leader-set "gb" #'magit-blame "blame")
+  (my/leader-set "gl" #'magit-log-current "log"))
 
 (provide 'init-magit)
 ;;; init-magit.el ends here
