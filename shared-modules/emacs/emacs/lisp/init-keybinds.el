@@ -75,6 +75,7 @@
     (define-key map (kbd "k") #'my/window-split-up)
     (define-key map (kbd "l") #'my/window-split-right)
     (define-key map (kbd "d") #'delete-window)
+    (define-key map (kbd "x") #'delete-window)   ; tmux prefix x = kill pane
     (define-key map (kbd "z") #'my/window-zoom-toggle)
     (define-key map (kbd "=") #'balance-windows)
     (define-key map (kbd "o") #'other-window)

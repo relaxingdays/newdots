@@ -80,7 +80,7 @@ tmux-navigator integration, plain `windmove` is sufficient. All owned by the
 `keybinds` feature.
 **Acceptance Criteria:**
 - [ ] `C-SPC` is a global prefix (works in any Evil state, not just normal/visual/motion — a global keymap prefix, not a leader binding).
-- [ ] Under the `C-SPC` prefix: `h` splits a new window to the left, `j` below, `k` above, `l` to the right, with focus following the new window; `d` closes the current window; `z` toggles zoom/maximize (`delete-other-windows` toggle); `=` runs `balance-windows`; `o` runs `other-window`.
+- [ ] Under the `C-SPC` prefix: `h` splits a new window to the left, `j` below, `k` above, `l` to the right, with focus following the new window; `d` (and `x`, mirroring tmux `prefix x` = kill-pane) closes the current window; `z` toggles zoom/maximize (`delete-other-windows` toggle); `=` runs `balance-windows`; `o` runs `other-window`.
 - [ ] `C-h` runs `windmove-left`, `C-j` `windmove-down`, `C-k` `windmove-up`, `C-l` `windmove-right`, as global binds (available in any state).
 - [ ] Help is relocated to `<F1>`: `help-char` (and/or the help binding) is set so `<F1>` opens the help prefix; help is NOT lost (`<F1>` plus the `SPC h` group both reach the help commands).
 - [ ] GUI-only: the module declares no tmux-navigator package and no external-module dependency; `windmove` (built in) is used directly.
@@ -95,6 +95,7 @@ Window prefix (`C-SPC ...`) and navigation:
 | `C-SPC k` | split window up (focus follows) | prefix leaf |
 | `C-SPC l` | split window right (focus follows) | prefix leaf |
 | `C-SPC d` | close window (`delete-window`) | prefix leaf |
+| `C-SPC x` | close window (`delete-window`) | prefix leaf (tmux `prefix x` = kill-pane) |
 | `C-SPC z` | zoom/maximize toggle (`delete-other-windows`) | prefix leaf |
 | `C-SPC =` | `balance-windows` | prefix leaf |
 | `C-SPC o` | `other-window` | prefix leaf |
