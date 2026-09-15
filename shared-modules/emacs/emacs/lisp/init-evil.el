@@ -2,14 +2,17 @@
 
 ;;; Commentary:
 ;; Vim modal editing via Evil, evil-collection (installed lazily per major mode),
-;; evil-surround, and evil-commentary.  Also provides the shared leader-key
-;; infrastructure: the `my/leader-def' definer (SPC in normal/visual/motion) and
-;; the global `SPC w' / `SPC q' binds.
+;; evil-surround, and evil-commentary.  Also provides the shared keybinding
+;; infrastructure used across the config:
+;;   - `my/leader-def'  / `my/leader-set'       -- SPC leader (normal/visual/motion)
+;;   - `my/localleader-def' / `my/localleader-set' -- `,' localleader (per major mode)
+;; and the `;'/`:' swap.  The actual leader/localleader leaves live in the
+;; `keybinds' feature and in each feature's own module.
 ;;
-;; Other features register their own leader bindings via
-;;   (with-eval-after-load 'init-evil (my/leader-def "x" #'command))
-;; which is load-order-independent and simply no-ops when this feature (and thus
-;; `my/leader-def') is disabled.
+;; Other features register bindings via the compile-safe FUNCTIONS inside
+;;   (with-eval-after-load 'init-evil (my/leader-set "x" #'command))
+;; which is load-order-independent and simply no-ops when this feature is
+;; disabled.  Never call the `*-def' MACROS from another module (see below).
 
 ;;; Code:
 
@@ -57,17 +60,20 @@
   :ensure nil
   :after evil
   :config
-  ;; Interactive/advanced leader definer.  NOTE: this is a MACRO created at
-  ;; runtime, so other feature modules must NOT call it from their (compiled)
-  ;; code -- at their compile time the macro is undefined, so the compiler would
-  ;; emit a plain call and native/byte-compiled code would hit `invalid-function'
-  ;; at runtime.  Feature modules use `my/leader-set' (a function) instead.
+  ;; Interactive/advanced definers.  NOTE: these are MACROS created at runtime,
+  ;; so other feature modules must NOT call them from their (compiled) code -- at
+  ;; their compile time the macro is undefined, so the compiler would emit a plain
+  ;; call and native/byte-compiled code would hit `invalid-function' at runtime.
+  ;; Feature modules use the `*-set' FUNCTIONS below instead.
   (general-create-definer my/leader-def
     :states '(normal visual motion)
     :keymaps 'override
     :prefix "SPC")
-  ;; The shared, compile-safe API other features use to register leader keys.
-  ;; It is a function, so callers need nothing defined at their compile time;
+  (general-create-definer my/localleader-def
+    :states '(normal visual)
+    :prefix ",")
+  ;; The shared, compile-safe API other features use to register keys.  These are
+  ;; functions, so callers need nothing defined at their compile time;
   ;; `general-define-key' is an autoloaded macro, so it expands correctly when
   ;; THIS file is compiled (general autoloads during compilation).
   (defun my/leader-set (key command &optional which-key)
@@ -78,9 +84,17 @@ WHICH-KEY, when non-nil, is the which-key label string."
      :keymaps 'override
      :prefix "SPC"
      key (if which-key (list command :which-key which-key) command)))
-  ;; Global leader binds owned by this feature.
-  (my/leader-set "w" #'save-buffer "save")
-  (my/leader-set "q" #'evil-quit "quit"))
+  (defun my/localleader-set (keymap key command &optional which-key)
+    "Bind KEY to COMMAND under the `,' localleader in KEYMAP (a mode-map symbol).
+WHICH-KEY, when non-nil, is the which-key label string.  Callers should wrap this
+in the owning mode's `with-eval-after-load' so KEYMAP exists when it runs."
+    (general-define-key
+     :states '(normal visual)
+     :keymaps keymap
+     :prefix ","
+     key (if which-key (list command :which-key which-key) command))))
+;; NOTE: the global `SPC w'/`SPC q' leaves now live in the `keybinds' feature
+;; (init-keybinds.el); this feature owns only the leader/localleader infra.
 
 (provide 'init-evil)
 ;;; init-evil.el ends here
