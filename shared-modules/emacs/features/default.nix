@@ -25,6 +25,7 @@
   evil = import ./evil.nix;
   appearance = import ./appearance.nix;
   dired = import ./dired.nix;
+  keybinds = import ./keybinds.nix;
 
   # Programming
   eglot = import ./eglot.nix;

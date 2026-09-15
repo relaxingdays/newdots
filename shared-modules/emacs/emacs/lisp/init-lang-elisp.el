@@ -16,5 +16,11 @@
 (add-hook 'emacs-lisp-mode-hook #'my/emacs-lisp-setup)
 (add-hook 'lisp-interaction-mode-hook #'my/emacs-lisp-setup)
 
+;; Elisp localleader (`,' in emacs-lisp-mode; the keymap exists at startup).
+(with-eval-after-load 'init-evil
+  (my/localleader-set 'emacs-lisp-mode-map "e" #'eval-defun "eval-defun")
+  (my/localleader-set 'emacs-lisp-mode-map "b" #'eval-buffer "eval-buffer")
+  (my/localleader-set 'emacs-lisp-mode-map "r" #'eval-region "eval-region"))
+
 (provide 'init-lang-elisp)
 ;;; init-lang-elisp.el ends here

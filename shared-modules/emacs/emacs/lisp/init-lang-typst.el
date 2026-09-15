@@ -2,10 +2,9 @@
 
 ;;; Commentary:
 ;; typst-ts-mode for `.typ' files (tree-sitter) with the tinymist LSP via Eglot,
-;; plus live preview.  `SPC p' toggles the preview (mirrors the user's Neovim
-;; bind) and is registered via `init-evil' only when the leader-definer is
-;; present.  The tinymist and typst binaries are declared in
-;; features/lang-typst.nix.  Depends on eglot + treesit.
+;; plus live preview.  Mode-specific keys live on the `,' localleader in
+;; typst buffers: `,p' toggles preview, `,c' compiles.  The tinymist and typst
+;; binaries are declared in features/lang-typst.nix.  Depends on eglot + treesit.
 
 ;;; Code:
 
@@ -23,9 +22,12 @@
   :ensure nil
   :defer t)
 
-;; `typst-preview-mode' is autoloaded, so this bind does not force a load.
+;; Typst localleader (`,' in typst-ts-mode).  Wrapped so `typst-ts-mode-map'
+;; exists; no global `SPC p' any more (that key is now the +project group).
 (with-eval-after-load 'init-evil
-  (my/leader-set "p" #'typst-preview-mode "typst preview"))
+  (with-eval-after-load 'typst-ts-mode
+    (my/localleader-set 'typst-ts-mode-map "p" #'typst-preview-mode "preview")
+    (my/localleader-set 'typst-ts-mode-map "c" #'typst-ts-compile "compile")))
 
 (provide 'init-lang-typst)
 ;;; init-lang-typst.el ends here
