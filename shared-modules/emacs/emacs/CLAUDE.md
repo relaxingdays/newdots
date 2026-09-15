@@ -29,3 +29,16 @@ Modules: `init-{completion,editing,evil,appearance,dired}.el` (foundation),
 (programming), `init-{org,org-roam,org-typst}.el` (notetaking).
 
 Build tasks: T-001..T-018 (build-site-features.md).
+
+## Keybinds (build-site-keybinds.md)
+
+`init-evil.el` provides the keybinding INFRA: `my/leader-def`/`my/leader-set`
+(SPC leader) and `my/localleader-def`/`my/localleader-set` (`,` localleader, per
+mode). `init-keybinds.el` owns the scheme: which-key group labels, top-level
+leaves (`SPC SPC`, `SPC w`), the `C-SPC` window-management prefix + `C-hjkl`
+windmove (help→`<F1>`), and the built-in groups (+file-ops/+buffer/+project/
++help/+toggle/+quit). Every other feature self-registers its leaves via the
+compile-safe FUNCTIONS inside `(with-eval-after-load 'init-evil ...)`.
+
+Implements: cavekit-keybinds.md R1–R6. Build tasks: T-001..T-011
+(build-site-keybinds.md). GUI-only.

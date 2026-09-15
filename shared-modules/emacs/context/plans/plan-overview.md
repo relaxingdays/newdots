@@ -10,8 +10,6 @@ last_edited: "2026-09-15"
 |------|------|-------|------|--------|
 | Scaffolding (config-core + nix-integration R1–R4) | build-site.md | 12 | 12 | Done |
 | Features (foundation + programming + notetaking + nix-integration R5) | build-site-features.md | 18 | 18 | Done |
-| Keybinds (SPC taxonomy + C-SPC window prefix + `,` localleader) | build-site-keybinds.md | 11 | 0 | Not started |
+| Keybinds (SPC taxonomy + C-SPC window prefix + `,` localleader) | build-site-keybinds.md | 11 | 11 | Done |
 
-**Active site:** build-site-keybinds.md — 11 tasks, 3 tiers, 44/44 criteria covered. Runtime registry loaded (`.cavekit/tasks.json`). Tier 0 = T-001 (evil-infra root). Run `/ck:make` to build.
-
-Prior sites complete and activated (features build ran through `home-manager switch`; runtime `:init`→`:config` fixes applied). Kept as historical records.
+All three sites complete. build-site-keybinds.md: 11/11 tasks, 44/44 criteria. Sandbox-verified (nix parse + resolver toposort, all modules lint clean, init-keybinds batch-load: C-SPC prefix / C-h windmove / F1 help). Live keybinding, which-key labels, windmove/C-SPC splits, and localleader-in-mode-maps require `home-manager switch` + a GUI frame — but these are out-of-store-symlinked `lisp/` edits, so just restart Emacs (no rebuild). Run `/ck:check` for gap analysis + peer review.

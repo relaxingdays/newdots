@@ -1,6 +1,6 @@
 ---
 created: "2026-09-14"
-last_edited: "2026-09-14"
+last_edited: "2026-09-15"
 ---
 
 # Implementation Overview
@@ -15,6 +15,7 @@ last_edited: "2026-09-14"
 | foundation | 6 | 6 | Done | build-site-features.md |
 | programming | 7 | 7 | Done | build-site-features.md |
 | notetaking | 3 | 3 | Done | build-site-features.md |
+| keybinds | 11 | 11 | Done | build-site-keybinds.md |
 
 ## Notes
 - build-site-features.md: 18/18 tasks complete. 15 feature modules

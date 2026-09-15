@@ -15,8 +15,10 @@ Layout: `<name>.nix` = one feature (`{ enable; deps ? []; packages; binaries ? p
   `resolve.nix` unions + dedups across enabled features into `resolved.binaries`,
   wired to `home.packages` in ../default.nix. Build tasks: T-001, T-018.
   Guarded by `../scripts/check-resolver.sh` (toposort + dedup asserts).
-- 15 registered features: `completion, editing, evil, appearance, dired`
+- 16 registered features: `completion, editing, evil, appearance, dired, keybinds`
   (foundation); `eglot, treesit, magit, devshell, lang-nix, lang-elisp, lang-typst`
-  (programming); `org, org-roam, org-typst` (notetaking).
+  (programming); `org, org-roam, org-typst` (notetaking). `keybinds` (`deps=[evil]`,
+  no package) owns the central keybinding scheme — cavekit-keybinds.md,
+  ../emacs/lisp/init-keybinds.el (build-site-keybinds.md, T-001..T-011).
 - Binaries declared: ripgrep (completion), git (magit), direnv (devshell),
   nixd (lang-nix), tinymist+typst (lang-typst), typst (org-typst; deduped).

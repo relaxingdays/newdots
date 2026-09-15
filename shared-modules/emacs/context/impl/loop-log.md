@@ -48,3 +48,23 @@ Build site: context/plans/build-site.md
 ### Iteration 5 — 2026-09-14 (Wave 3, Tier 2)
 - T-018: R5 dedup validation (lang-typst + org-typst → single typst) — DONE. scripts/check-resolver.sh. Nix eval P (typst count == 1, ordering asserts P).
 - ALL 18 tasks complete. Build done. Full runtime verification pending `home-manager switch`.
+
+## Build site: context/plans/build-site-keybinds.md (leader scheme + C-SPC windows + `,` localleader)
+
+### Iteration 6 — 2026-09-15 (Wave 1, Tier 0)
+- T-001: evil-infra — my/localleader-def + compile-safe my/localleader-set; removed global SPC w/SPC q. init-evil.el. Lint P.
+
+### Iteration 7 — 2026-09-15 (Wave 2, Tier 1 + same-file Tier 2)
+- T-002: keybinds feature + which-key group labels + SPC SPC/SPC w. keybinds.nix, default.nix, init-keybinds.el. Nix parse + resolver toposort (keybinds after evil) P; batch-load P (C-SPC prefix, C-h windmove, F1 help).
+- T-003: C-SPC window prefix (hjkl split + d/z/=/o) + C-hjkl windmove + help→F1. init-keybinds.el. Batch-load P.
+- T-004: built-in groups +file-ops/+buffer/+project/+help/+toggle/+quit. init-keybinds.el. Lint P.
+- T-005: org +org (oa/oc/ol) + org `,` localleader (core+insert+clock). init-org.el. Lint P.
+- T-006: lang-typst preview SPC p → `,p`; +`,c` compile. init-lang-typst.el. Lint P.
+- T-007: lang-elisp `,e/,b/,r`. init-lang-elisp.el. Lint P.
+
+### Iteration 8 — 2026-09-15 (Wave 3, Tier 2 leaves)
+- T-008: completion +fr/fl/bb. init-completion.el. Lint P.
+- T-009: magit SPC g → gg + gb/gl. init-magit.el. Lint P.
+- T-010: eglot +code ca/cr/cd/cR/cf/ce. init-eglot.el. Lint P.
+- T-011: org-roam +notes nf/ni/nc/nt/nb. init-org-roam.el. Lint P.
+- ALL 11 tasks complete. Build done. Live keybinding/which-key/windmove verification pending `home-manager switch` + GUI (out-of-store symlinks → restart Emacs, no rebuild).
