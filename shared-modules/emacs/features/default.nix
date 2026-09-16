@@ -56,4 +56,7 @@
   # Tooling
   vterm = import ./vterm.nix;
   workspaces = import ./workspaces.nix;
+
+  # UI presentation
+  ui-popups = import ./ui-popups.nix;
 }
