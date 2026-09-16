@@ -34,6 +34,7 @@ prose (variable-pitch).
 - [ ] `features/typography.nix` returns `{ enable = true; deps = [ ]; packages = epkgs: [ ]; binaries = pkgs: [ pkgs.jetbrains-mono ]; }` (no Emacs package; declares the JetBrains Mono font) and is added to the imports list (nix-integration R1).
 - [ ] `init-typography` loads without error and `(provide 'init-typography)`.
 - [ ] The `default` and `fixed-pitch` faces are set to **JetBrains Mono** at height ~140 (≈14pt).
+- [ ] The frame `font` is also set (e.g. via `default-frame-alist`) so **newly created frames — including `display-buffer` child-frames / floating panes — render in JetBrains Mono**, not a fallback (setting only the `default` face is not inherited by child-frames).
 - [ ] Line-spacing is set to a modest value (`line-spacing` ≈ 0.1).
 - [ ] Ligatures are **not** enabled (no ligature/composition mode is turned on).
 - [ ] The `variable-pitch` face is set to a proportional font (a clean system/proportional family; tweakable) for use by prose (org R2).

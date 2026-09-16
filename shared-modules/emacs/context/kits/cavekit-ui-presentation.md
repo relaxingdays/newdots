@@ -50,6 +50,7 @@ results stay bottom splits, R6.)
 - [ ] A `display-buffer-alist` entry matching the capture buffer (`"\\`CAPTURE-"`) and the template menu (`"\\*Org Select\\*"`) uses `display-buffer-in-child-frame`.
 - [ ] The child-frame is **undecorated** (`(undecorated . t)` — no title bar; reads as a floating pane, not a window) and **bordered** with a ~2px border colored Catppuccin mauve (`child-frame-border-width` ~2 + the `child-frame-border` face set to the mauve accent).
 - [ ] The pane is sized ~80×18 and centered over the parent frame.
+- [ ] The pane has **no tab-bar** at the top: `(tab-bar-lines . 0)` is in the child-frame parameters so the global `tab-bar-mode` does not draw a tab-bar inside the floating pane.
 - [ ] Invoking `SPC o c` (org-capture) shows the capture buffer as this centered floating pane in a GUI frame; the underlying windows are not split or resized.
 - [ ] When the capture **finalizes** (`C-c C-c` finalize or `C-c C-k` abort), the capture child-frame is **torn down** — no leftover pane/frame with a stale buffer is left behind in the center (e.g. `org-capture-after-finalize-hook` deletes the child-frame created for the capture buffer). The parent frame's window layout is unchanged.
 - [ ] After deleting the child-frame, the **parent frame is refocused and redrawn** so the pane disappears **immediately** — not only after a window-manager focus change (alt-tab away and back). (On macOS, deleting the focused child-frame otherwise leaves a ghost until the WM repaints.)

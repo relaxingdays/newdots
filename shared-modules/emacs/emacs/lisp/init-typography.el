@@ -25,6 +25,14 @@
 (my/apply-fonts)
 (add-hook 'after-make-frame-functions #'my/apply-fonts)
 
+;; Set the frame `font' too, so NEW frames — including `display-buffer'
+;; child-frames / floating panes — render in JetBrains Mono.  Setting only the
+;; `default' face is not inherited by child-frames (they take the frame font).
+(let ((spec (format "%s-%d" my/mono-font (/ my/mono-height 10))))
+  (setq default-frame-alist
+        (cons (cons 'font spec)
+              (assq-delete-all 'font (copy-sequence default-frame-alist)))))
+
 ;; Modest line-spacing.  Ligatures are intentionally left OFF (no ligature or
 ;; composition mode is enabled anywhere).
 (setq-default line-spacing 0.1)

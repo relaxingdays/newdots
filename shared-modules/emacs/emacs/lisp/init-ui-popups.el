@@ -26,6 +26,7 @@
                                        (width . 80) (height . 18)
                                        (left . 0.5) (top . 0.4)
                                        (minibuffer . nil)
+                                       (tab-bar-lines . 0)   ; no tab-bar inside the pane
                                        (child-frame-border-width . 2)
                                        (vertical-scroll-bars . nil)
                                        (horizontal-scroll-bars . nil))))
