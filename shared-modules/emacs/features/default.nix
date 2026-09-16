@@ -40,4 +40,20 @@
   org = import ./org.nix;
   org-roam = import ./org-roam.nix;
   org-typst = import ./org-typst.nix;
+
+  # Writing
+  pdf-tools = import ./pdf-tools.nix;
+  jinx = import ./jinx.nix;
+  olivetti = import ./olivetti.nix;
+  tempel = import ./tempel.nix;
+
+  # Polish
+  nerd-icons = import ./nerd-icons.nix;
+  helpful = import ./helpful.nix;
+  vundo = import ./vundo.nix;
+  completion-extras = import ./completion-extras.nix;
+
+  # Tooling
+  vterm = import ./vterm.nix;
+  workspaces = import ./workspaces.nix;
 }

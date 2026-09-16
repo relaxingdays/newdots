@@ -37,7 +37,8 @@
   :init
   ;; Only the modes actually used, keeping startup lean.
   (setq evil-collection-mode-list
-        '(dired ibuffer magit corfu vertico consult embark eglot xref compile))
+        '(dired ibuffer magit corfu vertico consult embark eglot xref compile
+          org org-agenda))
   :config
   ;; Lazy: install each mode's bindings when that mode's feature loads, rather
   ;; than one eager global `(evil-collection-init)'.
