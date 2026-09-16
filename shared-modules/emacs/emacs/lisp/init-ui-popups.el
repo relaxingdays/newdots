@@ -67,11 +67,18 @@
     (setq my/org-capture--frame (selected-frame))))
 
 (defun my/org-capture--delete-frame ()
-  "Delete the recorded capture child-frame (from the finalize hook)."
+  "Delete the recorded capture child-frame and repaint the parent (finalize hook)."
   (when (and my/org-capture--frame
              (frame-live-p my/org-capture--frame)
              (frame-parameter my/org-capture--frame 'parent-frame))
-    (delete-frame my/org-capture--frame))
+    (let ((parent (frame-parameter my/org-capture--frame 'parent-frame)))
+      (delete-frame my/org-capture--frame)
+      ;; Refocus + redraw the parent so the pane disappears IMMEDIATELY, rather
+      ;; than leaving a ghost until the window manager repaints on the next focus
+      ;; change (alt-tab).  Needed on macOS after deleting the focused child-frame.
+      (when (frame-live-p parent)
+        (select-frame-set-input-focus parent)
+        (redraw-frame parent))))
   (setq my/org-capture--frame nil))
 
 (add-hook 'org-capture-mode-hook #'my/org-capture--note-frame)
