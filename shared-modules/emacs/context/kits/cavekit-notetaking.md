@@ -25,6 +25,7 @@ defaults. The substrate the other two features extend.
 **Acceptance Criteria:**
 - [ ] `org` (built into Emacs 30) is configured; `init-org` loads without error and `(provide 'init-org)`.
 - [ ] `org-capture` is available and at least one capture template is defined.
+- [ ] `org-capture` is idle-preloaded (e.g. a `run-with-idle-timer` that `(require 'org-capture)` shortly after startup) so the **first** `SPC o c` opens with low latency — Org is not loaded lazily on first capture. Startup itself stays fast (preload is on idle, not eager).
 - [ ] `org-agenda` is available and its agenda file source is configured (a defined `org-agenda-files` location).
 - [ ] TODO keyword workflow is configured (`org-todo-keywords` set beyond the bare default).
 - [ ] Sane Org display/edit defaults are applied (e.g. source-block editing / indentation behavior configured, not left at raw defaults).

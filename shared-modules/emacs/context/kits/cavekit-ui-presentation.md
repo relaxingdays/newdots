@@ -41,14 +41,18 @@ as the single mechanism for all the presentation rules below. No third-party pac
 - [ ] `deps` = `[ ]`.
 **Dependencies:** none. Cross-kit: [nix-integration](cavekit-nix-integration.md) R1 (registry).
 
-### R2: org-capture → centered child-frame
-**Description:** The org-capture buffer and the template-selection buffer float in a
-centered child-frame (a focused, modal feel).
+### R2: org-capture → centered floating pane (child-frame)
+**Description:** The org-capture buffer and the template-selection buffer float as a
+clean zellij-style pane: a centered, **undecorated**, **bordered** child-frame — not a
+detached OS window, not a split. (Only capture floats; help stays a side split, R3;
+results stay bottom splits, R6.)
 **Acceptance Criteria:**
-- [ ] A `display-buffer-alist` entry matching the capture buffer (`"\\`CAPTURE-"`) and the template menu (`"\\*Org Select\\*"`) uses `display-buffer-in-child-frame` with centered `child-frame-parameters` (a reasonable fixed size, positioned at frame center).
-- [ ] Invoking `SPC o c` (org-capture) shows the capture buffer in a centered child-frame in a GUI frame; the underlying window is not split.
+- [ ] A `display-buffer-alist` entry matching the capture buffer (`"\\`CAPTURE-"`) and the template menu (`"\\*Org Select\\*"`) uses `display-buffer-in-child-frame`.
+- [ ] The child-frame is **undecorated** (`(undecorated . t)` — no title bar; reads as a floating pane, not a window) and **bordered** with a ~2px border colored Catppuccin mauve (`child-frame-border-width` ~2 + the `child-frame-border` face set to the mauve accent).
+- [ ] The pane is sized ~80×18 and centered over the parent frame.
+- [ ] Invoking `SPC o c` (org-capture) shows the capture buffer as this centered floating pane in a GUI frame; the underlying windows are not split or resized.
 - [ ] On a TTY (no child-frame support) the capture buffer falls back to a normal window without error.
-**Dependencies:** none (rule only). Cross-kit: [notetaking](cavekit-notetaking.md) R1 (org-capture); [keybinds](cavekit-keybinds.md) (`SPC o c`).
+**Dependencies:** none (rule only). Cross-kit: [notetaking](cavekit-notetaking.md) R1 (org-capture); [keybinds](cavekit-keybinds.md) (`SPC o c`); [visuals](cavekit-visuals.md) R1 (the mauve accent matches the theme).
 
 ### R3: Help / docs → right side window
 **Description:** Help output opens in a reusable right side window so the source
@@ -115,3 +119,7 @@ results dock as bottom popups that don't steal focus and are dismissable with `q
   `*Help*`/`help-mode`/`helpful-mode`; vterm by `*vterm*`; bottom popups height
   `~0.3`; no-focus-steal is best-effort (honored for compilation/messages, interactive
   results select as usual); child-frame params centered fixed-size. No `popper`.
+- 2026-09-16: R2 polished — the capture child-frame is now **undecorated + 2px mauve
+  border + centered + ~80×18** (a clean zellij-style floating pane, not a decorated
+  window). Only capture floats; R3 (help side split) and R6 (result bottom splits) are
+  unchanged. The mauve border matches [visuals](cavekit-visuals.md) R1.

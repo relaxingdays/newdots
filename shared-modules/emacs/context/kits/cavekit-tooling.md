@@ -41,6 +41,7 @@ user's `fish` shell, opened from a top-level leader key.
 - [ ] Declares **no** runtime binary: the C module is compiled by Nix with the `epkgs.vterm` package; the `binaries` field is omitted/empty.
 - [ ] `vterm-shell` is set to the user's `fish` shell (resolved: `vterm` launches `fish` rather than the default `$SHELL`).
 - [ ] `SPC '` opens `vterm`, self-registered by this feature via `my/leader-set` inside `(with-eval-after-load 'init-evil ...)`; registration is compile-safe (F-001 rule) and the module loads cleanly when `evil` is disabled.
+- [ ] The `vterm` command is a **bound autoloaded command**: the use-package form lists `:commands (vterm …)` so `vterm` resolves as a command even when package-level autoloads are not active (fixes the `SPC '` → "vterm is not a command" failure).
 - [ ] `deps` = `[ ]`.
 
 Leader leaf (vterm-owned; new top-level leaf):
