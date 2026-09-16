@@ -55,3 +55,11 @@ Writing: `init-{pdf-tools,jinx,olivetti,tempel}.el`. Polish:
 Implements: cavekit-writing.md R1–R4, cavekit-polish.md R1–R5, cavekit-tooling.md
 R1–R2. Build tasks: T-001..T-011 (build-site-enhancements.md). Activation caveats
 (jinx enchant dict, Nerd Font) in context/impl/impl-enhancements.md.
+
+## UI presentation (build-site-ui.md)
+
+`init-ui-popups.el` (zero packages) sets `display-buffer-alist` rules for transient
+buffers: org-capture → centered child-frame, help/helpful → right side window,
+vterm → same-window, compilation/messages/embark/grep/xref → bottom popup; magit →
+full-frame via `with-eval-after-load 'magit`. Routes buffers only — owns no commands
+or keybinds. Implements cavekit-ui-presentation.md R1–R6 (T-001). GUI-only.

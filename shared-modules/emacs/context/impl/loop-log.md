@@ -78,3 +78,9 @@ Build site: context/plans/build-site.md
 - T-010 vterm (SPC ', fish) · T-011 workspaces (tabspaces, C-SPC S/K/r) — DONE. Lint P.
 - Registry now 26 features. Validated: all nix parse, resolver toposort+dedup (new deps + enchant/nerd-font asserts) P, all modules lint clean. Tier gate: codex unavailable → skipped.
 - ALL 11 tasks complete. Build done. Runtime (fonts/dict/vterm/live keybinds) pending `home-manager switch` + GUI.
+
+## Build site: context/plans/build-site-ui.md (transient UI window placement)
+
+### Iteration 10 — 2026-09-16 (single task, Tier 0)
+- T-001: ui-popups feature — display-buffer-alist rules (capture child-frame, help side-window, vterm same-window, bottom popups) + magit full-frame. features/ui-popups.nix, init-ui-popups.el, features/default.nix (27 features). Nix parse + resolver toposort P; lint P; batch-load P (4 rules added, vterm rule present). Zero packages.
+- ALL 1 task complete. Build done. GUI placement pending `home-manager switch` + GUI.

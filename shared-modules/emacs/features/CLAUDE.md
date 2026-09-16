@@ -19,8 +19,10 @@ Layout: `<name>.nix` = one feature (`{ enable; deps ? []; packages; binaries ? p
   (foundation); `eglot, treesit, magit, devshell, lang-nix, lang-elisp, lang-typst`
   (programming); `org, org-roam, org-typst` (notetaking); `pdf-tools, jinx, olivetti,
   tempel` (writing); `nerd-icons, helpful, vundo, completion-extras` (polish);
-  `vterm, workspaces` (tooling). `keybinds` (`deps=[evil]`, no package) owns the
-  central keybinding scheme — cavekit-keybinds.md, ../emacs/lisp/init-keybinds.el.
+  `vterm, workspaces` (tooling); `ui-popups` (ui-presentation). `keybinds`
+  (`deps=[evil]`, no package) owns the central keybinding scheme — cavekit-keybinds.md,
+  ../emacs/lisp/init-keybinds.el. `ui-popups` (no package) owns transient-buffer
+  placement via display-buffer-alist — cavekit-ui-presentation.md.
 - Enhancement binaries (build-site-enhancements.md, R5): `enchant`+`hunspellDicts.en_US`
   (jinx), `nerd-fonts.symbols-only` (nerd-icons). `nerd-icons` `deps=[completion dired]`,
   `completion-extras` `deps=[completion]`. Cavekits: cavekit-{writing,polish,tooling}.md.

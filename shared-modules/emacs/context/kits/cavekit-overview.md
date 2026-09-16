@@ -23,7 +23,11 @@ tmux-style window prefix with `C-hjkl` nav, and a `,` localleader.
 | foundation | cavekit-foundation.md | Shared UX: completion, editing, evil+leader, appearance, dired | Built | 5 |
 | programming | cavekit-programming.md | eglot, treesit, magit, devshell(envrc), lang-nix/elisp/typst | Built | 7 |
 | notetaking | cavekit-notetaking.md | org, org-roam, org-typst (ox-typst export) | Built | 3 |
-| keybinds | cavekit-keybinds.md | SPC leader taxonomy + which-key groups, C-SPC window prefix + C-hjkl nav, `,` localleader | DRAFT | 6 |
+| keybinds | cavekit-keybinds.md | SPC leader taxonomy + which-key groups, C-SPC window prefix + C-hjkl nav, `,` localleader | Built | 6 |
+| writing | cavekit-writing.md | pdf-tools, jinx (spell), olivetti, tempel | Built | 4 |
+| polish | cavekit-polish.md | nerd-icons, helpful, vundo, completion-extras (embark-consult+wgrep), + evil-collection org/agenda tweak | Built | 5 |
+| tooling | cavekit-tooling.md | vterm, workspaces (tabspaces + tab-bar) | Built | 2 |
+| ui-presentation | cavekit-ui-presentation.md | display-buffer rules: capture child-frame, help side window, magit full-frame, vterm same-window, bottom popups | DRAFT | 6 |
 
 ## Cross-Reference Map
 | Domain A | Interacts With | Interaction Type |
@@ -39,6 +43,10 @@ tmux-style window prefix with `C-hjkl` nav, and a `,` localleader.
 | keybinds | foundation | Extends evil (R3) with `my/localleader-def`/`my/localleader-set`; relocates global `SPC w`/`SPC q` out of evil; owns which-key group labels + `C-SPC`/`C-hjkl`. |
 | keybinds | foundation / programming / notetaking | Each feature self-registers its leader/localleader leaves under the shared taxonomy (magit `SPC g g`, eglot `+code`, org `+org`+`,`, org-roam `+notes`, lang-typst `,p`, lang-elisp `,e/b/r`). |
 | keybinds | nix-integration | New `keybinds` feature joins the registry (R1); `deps=[evil]`, no package/binary. |
+| writing | foundation / programming / notetaking | tempel feeds foundation/completion capf; jinx spell-checks org (notetaking) + typst (programming) buffers; pdf-tools views their compiled PDFs. Toggles join keybinds `+toggle`. Declares jinx binaries (nix-integration R5). |
+| polish | foundation / keybinds | nerd-icons → marginalia/corfu (completion) + dirvish; helpful remaps upgrade keybinds `+help`; vundo adds `SPC u`; completion-extras `deps=[completion]`; R5 edits the evil feature's `evil-collection-mode-list` (org/agenda). Declares Nerd Font (R5). |
+| tooling | keybinds / foundation | vterm adds `SPC '`; workspaces adds `C-SPC s/c/r` to `my/window-map` and its picker flows through completion's vertico/orderless. |
+| ui-presentation | notetaking / programming / tooling / polish | Routes their transient buffers via `display-buffer-alist`: org-capture→child-frame, magit→full-frame, vterm→same-window, help/embark/compilation→side/bottom. Owns no commands, only placement. |
 
 ## Dependency Graph
 - **Scaffolding tier (built):** `nix-integration` (R1–R4) + `config-core` meet at one interface — the generated ordered enabled-features list file + the `emacs/` config-root layout.
@@ -48,6 +56,7 @@ tmux-style window prefix with `C-hjkl` nav, and a `,` localleader.
 - **keybinds tier (this pass):** depends on `foundation`/evil (leader infra) and touches most feature modules (they self-register leaves). One new `keybinds` feature owns the scheme; existing feature modules gain/adjust their leader binds.
 
 ## Notes
-- 16 features (15 prior + `keybinds`), each a `features/<name>.nix` (`{ enable; deps ? []; packages = epkgs:…; binaries ? pkgs:… }`) + `emacs/lisp/init-<name>.el` pair, registered manually in `features/default.nix` imports.
+- 27 features (26 prior + `ui-popups`; polish R5 is an evil-feature *tweak*, not a new feature), each a `features/<name>.nix` (`{ enable; deps ? []; packages = epkgs:…; binaries ? pkgs:… }`) + `emacs/lisp/init-<name>.el` pair, registered manually in `features/default.nix` imports. `ui-popups` (ui-presentation) has zero packages — pure `display-buffer-alist` config.
+- Enhancement pass (writing/polish/tooling) declares two new non-Emacs deps via R5: `enchant`+`en_US` dict (jinx) and a Nerd Font (nerd-icons) — both flagged verify-at-switch (dict discovery / GUI font rendering).
 - Editor defaults + leader keybindings mirror the user's nixvim + tmux configs (relative line numbers, 2-space/expandtab, smartcase; telescope cluster `SPC ff/fg/fb/ft`, `SPC d`, `;`↔`:`; tmux-style `C-SPC` window prefix + `C-hjkl` nav). GUI-only.
 - Theme: all families installed (ef-themes, doom-themes, catppuccin, modus built-in); default **catppuccin-mocha**.
