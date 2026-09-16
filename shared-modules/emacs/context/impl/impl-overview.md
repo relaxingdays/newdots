@@ -16,6 +16,9 @@ last_edited: "2026-09-15"
 | programming | 7 | 7 | Done | build-site-features.md |
 | notetaking | 3 | 3 | Done | build-site-features.md |
 | keybinds | 11 | 11 | Done | build-site-keybinds.md |
+| writing | 4 | 4 | Done | build-site-enhancements.md |
+| polish | 5 | 5 | Done | build-site-enhancements.md |
+| tooling | 2 | 2 | Done | build-site-enhancements.md |
 
 ## Notes
 - build-site-features.md: 18/18 tasks complete. 15 feature modules

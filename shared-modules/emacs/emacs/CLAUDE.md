@@ -42,3 +42,16 @@ compile-safe FUNCTIONS inside `(with-eval-after-load 'init-evil ...)`.
 
 Implements: cavekit-keybinds.md R1–R6. Build tasks: T-001..T-011
 (build-site-keybinds.md). GUI-only.
+
+## Enhancements (build-site-enhancements.md)
+
+Writing: `init-{pdf-tools,jinx,olivetti,tempel}.el`. Polish:
+`init-{nerd-icons,helpful,vundo,completion-extras}.el` + the evil feature's
+`evil-collection-mode-list` gains org/org-agenda. Tooling:
+`init-{vterm,workspaces}.el`. New leader/window binds self-register as usual
+(`SPC t s`/`t z`/`u`/`'`, `C-SPC S`/`K`/`r`); helpful upgrades `+help` via
+`[remap describe-*]`; nerd-icons integrations are `with-eval-after-load`-guarded.
+
+Implements: cavekit-writing.md R1–R4, cavekit-polish.md R1–R5, cavekit-tooling.md
+R1–R2. Build tasks: T-001..T-011 (build-site-enhancements.md). Activation caveats
+(jinx enchant dict, Nerd Font) in context/impl/impl-enhancements.md.

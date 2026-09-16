@@ -68,3 +68,13 @@ Build site: context/plans/build-site.md
 - T-010: eglot +code ca/cr/cd/cR/cf/ce. init-eglot.el. Lint P.
 - T-011: org-roam +notes nf/ni/nc/nt/nb. init-org-roam.el. Lint P.
 - ALL 11 tasks complete. Build done. Live keybinding/which-key/windmove verification pending `home-manager switch` + GUI (out-of-store symlinks → restart Emacs, no rebuild).
+
+## Build site: context/plans/build-site-enhancements.md (writing + polish + tooling)
+
+### Iteration 9 — 2026-09-16 (single flat wave, Tier 0, 11 tasks)
+- T-001 pdf-tools · T-002 jinx (SPC t s) · T-003 olivetti (SPC t z) · T-004 tempel — DONE. features/*.nix + init-*.el. Lint P.
+- T-005 nerd-icons (deps completion+dired, load-safe) · T-006 helpful ([remap describe-*]) · T-007 vundo (SPC u) · T-008 completion-extras (deps completion) — DONE. Lint P.
+- T-009 evil tweak: org/org-agenda → evil-collection-mode-list — DONE. init-evil.el. Lint P.
+- T-010 vterm (SPC ', fish) · T-011 workspaces (tabspaces, C-SPC S/K/r) — DONE. Lint P.
+- Registry now 26 features. Validated: all nix parse, resolver toposort+dedup (new deps + enchant/nerd-font asserts) P, all modules lint clean. Tier gate: codex unavailable → skipped.
+- ALL 11 tasks complete. Build done. Runtime (fonts/dict/vterm/live keybinds) pending `home-manager switch` + GUI.
