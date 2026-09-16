@@ -56,6 +56,16 @@ Implements: cavekit-writing.md R1–R4, cavekit-polish.md R1–R5, cavekit-tooli
 R1–R2. Build tasks: T-001..T-011 (build-site-enhancements.md). Activation caveats
 (jinx enchant dict, Nerd Font) in context/impl/impl-enhancements.md.
 
+## Visuals (build-site-visuals.md)
+
+`init-typography.el` sets the fonts (JetBrains Mono default/fixed-pitch @140,
+line-spacing 0.1, no ligatures, variable-pitch for prose; declares the JetBrains
+Mono font). `init-org-modern.el` = org-modern + variable-pitch prose (code/tables
+stay fixed-pitch) + scaled headings. Same cycle tweaked `init-ui-popups.el` (capture
+pane → undecorated mauve-bordered floating pane), `init-org.el` (idle-preload
+org-capture), `init-vterm.el` (`:commands`). Implements cavekit-visuals.md R1–R2
++ amendments (ui-presentation R2, notetaking R1, tooling R1). GUI-only.
+
 ## UI presentation (build-site-ui.md)
 
 `init-ui-popups.el` (zero packages) sets `display-buffer-alist` rules for transient

@@ -84,3 +84,14 @@ Build site: context/plans/build-site.md
 ### Iteration 10 — 2026-09-16 (single task, Tier 0)
 - T-001: ui-popups feature — display-buffer-alist rules (capture child-frame, help side-window, vterm same-window, bottom popups) + magit full-frame. features/ui-popups.nix, init-ui-popups.el, features/default.nix (27 features). Nix parse + resolver toposort P; lint P; batch-load P (4 rules added, vterm rule present). Zero packages.
 - ALL 1 task complete. Build done. GUI placement pending `home-manager switch` + GUI.
+
+## Build site: context/plans/build-site-visuals.md (typography + org-modern + tweaks)
+
+### Iteration 11 — 2026-09-16 (single flat wave, Tier 0, 5 tasks)
+- T-001 typography (JetBrains Mono @140, spacing 0.1, no ligatures, variable-pitch; jetbrains-mono font) — DONE. features/typography.nix, init-typography.el. Batch-load P.
+- T-002 org-modern (org-modern + variable-pitch prose + scaled headings; code/tables fixed-pitch) — DONE. features/org-modern.nix, init-org-modern.el. Lint P.
+- T-003 ui-popups R2 capture pane (undecorated + mauve border + 80x18) — DONE. init-ui-popups.el. Reload P.
+- T-004 org idle-preload org-capture — DONE. init-org.el. Lint P.
+- T-005 vterm :commands — DONE. init-vterm.el. Lint P.
+- Registry 29 features. Validated: nix parse, resolver toposort+binaries (jetbrains-mono asserted), lint, batch-loads. check-resolver mock extended.
+- ALL 5 tasks complete. Build done. Font/org-modern/pane rendering pending `home-manager switch` + GUI.

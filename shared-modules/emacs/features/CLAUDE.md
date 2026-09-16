@@ -19,7 +19,8 @@ Layout: `<name>.nix` = one feature (`{ enable; deps ? []; packages; binaries ? p
   (foundation); `eglot, treesit, magit, devshell, lang-nix, lang-elisp, lang-typst`
   (programming); `org, org-roam, org-typst` (notetaking); `pdf-tools, jinx, olivetti,
   tempel` (writing); `nerd-icons, helpful, vundo, completion-extras` (polish);
-  `vterm, workspaces` (tooling); `ui-popups` (ui-presentation). `keybinds`
+  `vterm, workspaces` (tooling); `ui-popups` (ui-presentation); `typography,
+  org-modern` (visuals — JetBrains Mono font + org-modern/variable-pitch). `keybinds`
   (`deps=[evil]`, no package) owns the central keybinding scheme — cavekit-keybinds.md,
   ../emacs/lisp/init-keybinds.el. `ui-popups` (no package) owns transient-buffer
   placement via display-buffer-alist — cavekit-ui-presentation.md.

@@ -20,6 +20,7 @@ last_edited: "2026-09-15"
 | polish | 5 | 5 | Done | build-site-enhancements.md |
 | tooling | 2 | 2 | Done | build-site-enhancements.md |
 | ui-presentation | 1 | 1 | Done | build-site-ui.md |
+| visuals | 5 | 5 | Done | build-site-visuals.md (typography, org-modern + ui/org/vterm tweaks) |
 
 ## Notes
 - build-site-features.md: 18/18 tasks complete. 15 feature modules
