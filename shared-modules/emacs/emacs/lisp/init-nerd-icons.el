@@ -2,10 +2,10 @@
 
 ;;; Commentary:
 ;; Nerd-font icon glyphs in marginalia (minibuffer), corfu, and dirvish.  Each
-;; integration is wired inside a `with-eval-after-load' of the owning package so
-;; this module never errors on load order (the feature also deps completion+dired).
-;; Requires a Nerd Font (declared in features/nerd-icons.nix); without it glyphs
-;; render as boxes.
+;; sub-package is loaded (and its mode enabled) via use-package `:after`/`:config`
+;; so the package is required before its functions are called, regardless of load
+;; order (the feature also deps completion+dired).  Requires a Nerd Font (declared
+;; in features/nerd-icons.nix); without it glyphs render as boxes.
 
 ;;; Code:
 
@@ -13,14 +13,20 @@
 
 (use-package nerd-icons :ensure nil :defer t)
 
-;; Minibuffer / marginalia annotations.
-(with-eval-after-load 'marginalia
+;; Minibuffer / marginalia annotations.  :after marginalia loads THIS package
+;; (nerd-icons-completion) when marginalia loads, so its mode is defined here.
+(use-package nerd-icons-completion
+  :ensure nil
+  :after marginalia
+  :config
   (nerd-icons-completion-mode 1)
   (add-hook 'marginalia-mode-hook #'nerd-icons-completion-marginalia-setup))
 
 ;; Corfu popup icons.
-(with-eval-after-load 'corfu
-  (require 'nerd-icons-corfu)
+(use-package nerd-icons-corfu
+  :ensure nil
+  :after corfu
+  :config
   (add-to-list 'corfu-margin-formatters #'nerd-icons-corfu-formatter))
 
 ;; Dirvish file icons.
