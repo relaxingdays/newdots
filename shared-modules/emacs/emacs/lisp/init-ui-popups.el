@@ -52,5 +52,30 @@
 (with-eval-after-load 'magit
   (setq magit-display-buffer-function #'magit-display-buffer-fullframe-status-v1))
 
+;; --- Tear down the org-capture floating pane when capture finishes -----------
+;; org-capture restores the window configuration in the PARENT frame, but the
+;; capture child-frame is a separate frame and would linger with a stale buffer.
+;; Record the child-frame when the capture buffer starts, then delete it on
+;; finalize/abort.  Guarded so only a child frame is ever deleted (never the
+;; parent), and a no-op on a TTY (no child frame).
+(defvar my/org-capture--frame nil
+  "The child-frame created for the current org-capture, if any.")
+
+(defun my/org-capture--note-frame ()
+  "Record the capture child-frame (from `org-capture-mode-hook')."
+  (when (frame-parameter nil 'parent-frame)
+    (setq my/org-capture--frame (selected-frame))))
+
+(defun my/org-capture--delete-frame ()
+  "Delete the recorded capture child-frame (from the finalize hook)."
+  (when (and my/org-capture--frame
+             (frame-live-p my/org-capture--frame)
+             (frame-parameter my/org-capture--frame 'parent-frame))
+    (delete-frame my/org-capture--frame))
+  (setq my/org-capture--frame nil))
+
+(add-hook 'org-capture-mode-hook #'my/org-capture--note-frame)
+(add-hook 'org-capture-after-finalize-hook #'my/org-capture--delete-frame)
+
 (provide 'init-ui-popups)
 ;;; init-ui-popups.el ends here

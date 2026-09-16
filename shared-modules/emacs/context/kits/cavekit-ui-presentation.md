@@ -51,6 +51,7 @@ results stay bottom splits, R6.)
 - [ ] The child-frame is **undecorated** (`(undecorated . t)` — no title bar; reads as a floating pane, not a window) and **bordered** with a ~2px border colored Catppuccin mauve (`child-frame-border-width` ~2 + the `child-frame-border` face set to the mauve accent).
 - [ ] The pane is sized ~80×18 and centered over the parent frame.
 - [ ] Invoking `SPC o c` (org-capture) shows the capture buffer as this centered floating pane in a GUI frame; the underlying windows are not split or resized.
+- [ ] When the capture **finalizes** (`C-c C-c` finalize or `C-c C-k` abort), the capture child-frame is **torn down** — no leftover pane/frame with a stale buffer is left behind in the center (e.g. `org-capture-after-finalize-hook` deletes the child-frame created for the capture buffer). The parent frame's window layout is unchanged.
 - [ ] On a TTY (no child-frame support) the capture buffer falls back to a normal window without error.
 **Dependencies:** none (rule only). Cross-kit: [notetaking](cavekit-notetaking.md) R1 (org-capture); [keybinds](cavekit-keybinds.md) (`SPC o c`); [visuals](cavekit-visuals.md) R1 (the mauve accent matches the theme).
 
