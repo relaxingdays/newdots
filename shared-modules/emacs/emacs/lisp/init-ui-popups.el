@@ -13,16 +13,20 @@
 
 ;;; Code:
 
+;; Capture pane border color (Catppuccin mauve).
+(when (facep 'child-frame-border)
+  (set-face-background 'child-frame-border "#cba6f7"))
+
 ;; Rules added idempotently (add-to-list is reload-safe).
 (dolist (rule
-         `( ;; org-capture: centered floating child-frame.
+         `( ;; org-capture: centered, undecorated, bordered floating pane (zellij-style).
            (,(rx (or (seq bos "CAPTURE-") "*Org Select*"))
             (display-buffer-in-child-frame)
-            (child-frame-parameters . ((width . 80) (height . 20)
+            (child-frame-parameters . ((undecorated . t)
+                                       (width . 80) (height . 18)
                                        (left . 0.5) (top . 0.4)
                                        (minibuffer . nil)
-                                       (border-width . 0)
-                                       (internal-border-width . 12)
+                                       (child-frame-border-width . 2)
                                        (vertical-scroll-bars . nil)
                                        (horizontal-scroll-bars . nil))))
            ;; Help / helpful / describe-*: reusable right side window.

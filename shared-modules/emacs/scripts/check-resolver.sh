@@ -18,6 +18,7 @@ let
   pkgs = {
     ripgrep = "ripgrep"; git = "git"; direnv = "direnv"; nixd = "nixd";
     tinymist = "tinymist"; typst = "typst"; enchant = "enchant";
+    jetbrains-mono = "jetbrains-mono";
     hunspellDicts = { en_US = "en_US"; };
     nerd-fonts = { symbols-only = "nerd-symbols"; };
   };
@@ -42,6 +43,7 @@ in
   assert (lib.count (x: x == "typst") bins) == 1;   # dedup: shared typst -> one entry
   assert (builtins.elem "enchant" bins);             # jinx binary present
   assert (builtins.elem "nerd-symbols" bins);        # nerd font present
+  assert (builtins.elem "jetbrains-mono" bins);      # typography font present
   assert (builtins.elem "git" synBins);              # enabled feature contributes
   assert !(builtins.elem "nixd" synBins);            # disabled feature excluded
   "resolver checks passed"

@@ -11,6 +11,7 @@
 (use-package vterm
   :ensure nil
   :defer t
+  :commands (vterm vterm-other-window)   ; ensure `vterm' is a bound autoloaded command
   :config
   (let ((fish (executable-find "fish")))
     (when fish (setq vterm-shell fish))))

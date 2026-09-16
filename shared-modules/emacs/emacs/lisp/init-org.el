@@ -74,5 +74,9 @@
     ", i" "+insert"
     ", c" "+clock"))
 
+;; Preload org-capture on idle so the FIRST `SPC o c' is snappy (org isn't loaded
+;; lazily on first capture).  On idle, not eager, so startup stays fast.
+(run-with-idle-timer 1.5 nil (lambda () (require 'org-capture nil t)))
+
 (provide 'init-org)
 ;;; init-org.el ends here

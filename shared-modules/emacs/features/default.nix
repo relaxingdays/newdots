@@ -59,4 +59,8 @@
 
   # UI presentation
   ui-popups = import ./ui-popups.nix;
+
+  # Visuals
+  typography = import ./typography.nix;
+  org-modern = import ./org-modern.nix;
 }
