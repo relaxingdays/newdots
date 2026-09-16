@@ -52,6 +52,7 @@ prose** — proportional text for prose while code blocks and tables stay monosp
 - [ ] `org-modern-mode` is enabled in Org buffers (via `org-mode-hook` or the global mode).
 - [ ] Emphasis markers are hidden (`org-hide-emphasis-markers` = t) and headings are scaled (Org level faces larger, e.g. via `org-modern`/face height).
 - [ ] `variable-pitch-mode` is enabled in Org buffers so prose is proportional (using the R1 `variable-pitch` face).
+- [ ] **org-capture buffers stay monospace** — `variable-pitch-mode` is disabled in the capture buffer (via `org-capture-mode-hook`), so quick capture entry renders in JetBrains Mono (the `default` face), not the proportional prose font.
 - [ ] Code blocks, inline code, and tables stay **monospace**: `org-block`, `org-code`, `org-verbatim`, `org-table`, and `org-meta-line` inherit `fixed-pitch`.
 - [ ] `deps` = `[ ]` (org is built-in; org-modern hooks `org-mode`).
 **Dependencies:** none (org is built-in). Cross-kit: [notetaking](cavekit-notetaking.md) R1 (org base); [visuals R1](#r1-typography) (the `variable-pitch`/`fixed-pitch` faces it uses).
