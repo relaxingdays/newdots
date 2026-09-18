@@ -21,6 +21,7 @@ last_edited: "2026-09-15"
 | tooling | 2 | 2 | Done | build-site-enhancements.md |
 | ui-presentation | 1 | 1 | Done | build-site-ui.md |
 | visuals | 5 | 5 | Done | build-site-visuals.md (typography, org-modern + ui/org/vterm tweaks) |
+| browsing | 3 | 3 | Done | build-site-browsing.md (browsing feature + org web templates + evil eww) |
 
 ## Notes
 - build-site-features.md: 18/18 tasks complete. 15 feature modules

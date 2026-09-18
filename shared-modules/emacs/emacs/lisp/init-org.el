@@ -29,13 +29,25 @@
         org-edit-src-content-indentation 0
         org-return-follows-link t
         org-catch-invisible-edits 'show-and-error)
+  ;; ol-eww registers an Org store-link handler for eww pages (URL + title), used
+  ;; by the browsing feature's capture-from-page (cavekit-browsing.md R4).
+  (require 'ol-eww nil t)
   (setq org-capture-templates
         '(("t" "Todo" entry
            (file+headline "inbox.org" "Tasks")
            "* TODO %?\n  %U\n")
           ("n" "Note" entry
            (file+headline "inbox.org" "Notes")
-           "* %?\n  %U\n"))))
+           "* %?\n  %U\n")
+          ;; Web capture (browsing R4): store an eww page as a link entry, or the
+          ;; selected region as a quote.  `%a' = stored eww link, `%i' = region.
+          ("w" "Web")
+          ("wl" "Web link" entry
+           (file+headline "inbox.org" "Web")
+           "* %a %?\n  %U\n")
+          ("wq" "Web quote" entry
+           (file+headline "inbox.org" "Web")
+           "* %? :quote:\n  #+begin_quote\n  %i\n  #+end_quote\n  %a\n  %U\n"))))
 
 ;; Leader entry points (+org) and the org `,' localleader.  The localleader set
 ;; is wrapped so `org-mode-map' exists; both no-op cleanly when evil is disabled.

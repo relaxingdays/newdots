@@ -63,4 +63,7 @@
   # Visuals
   typography = import ./typography.nix;
   org-modern = import ./org-modern.nix;
+
+  # Browsing
+  browsing = import ./browsing.nix;
 }

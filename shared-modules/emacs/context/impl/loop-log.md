@@ -95,3 +95,10 @@ Build site: context/plans/build-site.md
 - T-005 vterm :commands — DONE. init-vterm.el. Lint P.
 - Registry 29 features. Validated: nix parse, resolver toposort+binaries (jetbrains-mono asserted), lint, batch-loads. check-resolver mock extended.
 - ALL 5 tasks complete. Build done. Font/org-modern/pane rendering pending `home-manager switch` + GUI.
+
+### Iteration 12 — 2026-09-16 (browsing, single flat wave, Tier 0, 3 tasks)
+- T-001 browsing feature (eww-only): browse-url→eww, Kagi search, SPC " same-window (my/eww-here), link-hint (f), capture (c→my/eww-capture, wl/wq) — DONE. features/browsing.nix, init-browsing.el, features/default.nix. Lint P, resolver P.
+- T-002 org web templates wl/wq + ol-eww require — DONE. init-org.el. Lint P.
+- T-003 evil-collection-mode-list += eww — DONE. init-evil.el. Lint P.
+- Registry 30 features (browsing, pkg link-hint). Validated: nix parse, resolver (browsing enabled + in ordered list), browsing.packages→link-hint, check-load lint all clean.
+- ALL 3 complete. F-001-safe (my/leader-set + general-define-key). eww/Kagi/link-hint/capture flow pending home-manager switch + GUI.
