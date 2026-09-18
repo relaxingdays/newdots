@@ -28,7 +28,8 @@ tmux-style window prefix with `C-hjkl` nav, and a `,` localleader.
 | polish | cavekit-polish.md | nerd-icons, helpful, vundo, completion-extras (embark-consult+wgrep), + evil-collection org/agenda tweak | Built | 5 |
 | tooling | cavekit-tooling.md | vterm, workspaces (tabspaces + tab-bar) | Built | 2 |
 | ui-presentation | cavekit-ui-presentation.md | display-buffer rules: capture floating pane, help side window, magit full-frame, vterm same-window, bottom popups | Built · R2 re-polished (DRAFT) | 6 |
-| visuals | cavekit-visuals.md | typography (JetBrains Mono 14pt), org-modern (+ variable-pitch prose) | DRAFT | 2 |
+| visuals | cavekit-visuals.md | typography (JetBrains Mono 14pt), org-modern (+ variable-pitch prose) | Built | 2 |
+| browsing | cavekit-browsing.md | eww-only browsing (Kagi search, SPC ", link-hint, evil, capture-from-page) | DRAFT | 5 |
 
 ## Cross-Reference Map
 | Domain A | Interacts With | Interaction Type |
@@ -48,6 +49,7 @@ tmux-style window prefix with `C-hjkl` nav, and a `,` localleader.
 | polish | foundation / keybinds | nerd-icons → marginalia/corfu (completion) + dirvish; helpful remaps upgrade keybinds `+help`; vundo adds `SPC u`; completion-extras `deps=[completion]`; R5 edits the evil feature's `evil-collection-mode-list` (org/agenda). Declares Nerd Font (R5). |
 | tooling | keybinds / foundation | vterm adds `SPC '`; workspaces adds `C-SPC s/c/r` to `my/window-map` and its picker flows through completion's vertico/orderless. |
 | ui-presentation | notetaking / programming / tooling / polish | Routes their transient buffers via `display-buffer-alist`: org-capture→floating pane, magit→full-frame, vterm→same-window, help/embark/compilation→side/bottom. Owns no commands, only placement. |
+| browsing | notetaking / foundation / keybinds | eww-only web browsing; adds web capture templates + eww store-link to org (notetaking R1), `eww` to evil-collection (foundation R3), `SPC "` leaf (keybinds). Feature `browsing` (link-hint). |
 | visuals | foundation / notetaking | typography sets the JetBrains Mono default/fixed-pitch + variable-pitch faces (sits alongside appearance R4); org-modern styles org (notetaking R1) and consumes the variable-pitch face for prose. |
 
 ## Dependency Graph
@@ -58,7 +60,7 @@ tmux-style window prefix with `C-hjkl` nav, and a `,` localleader.
 - **keybinds tier (this pass):** depends on `foundation`/evil (leader infra) and touches most feature modules (they self-register leaves). One new `keybinds` feature owns the scheme; existing feature modules gain/adjust their leader binds.
 
 ## Notes
-- 29 features (27 prior + `typography` + `org-modern`; polish R5 is an evil-feature *tweak*, not a new feature), each a `features/<name>.nix` (`{ enable; deps ? []; packages = epkgs:…; binaries ? pkgs:… }`) + `emacs/lisp/init-<name>.el` pair, registered manually in `features/default.nix` imports. `ui-popups` (ui-presentation) has zero packages — pure `display-buffer-alist` config.
+- 30 features (29 prior + `browsing`; polish R5 / browsing R3 are evil-feature *tweaks*, not new features), each a `features/<name>.nix` (`{ enable; deps ? []; packages = epkgs:…; binaries ? pkgs:… }`) + `emacs/lisp/init-<name>.el` pair, registered manually in `features/default.nix` imports. `ui-popups` (ui-presentation) has zero packages — pure `display-buffer-alist` config.
 - Refinements cycle (2026-09-16) also amends built features: ui-popups R2 (capture → undecorated mauve-bordered floating pane), org R1 (org-capture idle-preload for low first-capture latency), vterm R1 (`:commands` autoload fix). New Nix font dep: JetBrains Mono (typography). New Emacs pkg: org-modern.
 - Enhancement pass (writing/polish/tooling) declares two new non-Emacs deps via R5: `enchant`+`en_US` dict (jinx) and a Nerd Font (nerd-icons) — both flagged verify-at-switch (dict discovery / GUI font rendering).
 - Editor defaults + leader keybindings mirror the user's nixvim + tmux configs (relative line numbers, 2-space/expandtab, smartcase; telescope cluster `SPC ff/fg/fb/ft`, `SPC d`, `;`↔`:`; tmux-style `C-SPC` window prefix + `C-hjkl` nav). GUI-only.

@@ -128,3 +128,9 @@ open it at the current directory.
   init — after inspection found the original "load theme before first frame"
   wording unachievable within a feature module gated/loaded at init time
   (finding F-003). Full-theme-in-early-init noted as the in-store endgame.
+- 2026-09-16: [cavekit-polish.md](cavekit-polish.md) R5 extends R3's
+  `evil-collection-mode-list` (adds `org`, `org-agenda`) to fix Evil agenda
+  navigation — a tweak to this feature, no new feature/package.
+- 2026-09-16: [cavekit-browsing.md](cavekit-browsing.md) R3 extends R3's
+  `evil-collection-mode-list` (adds `eww`) for Evil-navigable browsing — a tweak
+  to this feature, no new feature/package.
