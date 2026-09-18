@@ -73,3 +73,17 @@ buffers: org-capture → centered child-frame, help/helpful → right side windo
 vterm → same-window, compilation/messages/embark/grep/xref → bottom popup; magit →
 full-frame via `with-eval-after-load 'magit`. Routes buffers only — owns no commands
 or keybinds. Implements cavekit-ui-presentation.md R1–R6 (T-001). GUI-only.
+
+## Browsing (build-site-browsing.md)
+
+`init-browsing.el` = eww-only web browsing (no xwidget/WebKit). `browse-url` →
+eww, `eww-search-prefix` = Kagi; `SPC "` → `my/eww-here` (same-window,
+vterm-style). eww-map keys via `general-define-key`: `f` → `link-hint-open-link`,
+`c` → `my/eww-capture` (`org-store-link` + `org-capture` into web templates).
+`init-org.el` adds web capture templates (`wl` "Web link", `wq` "Web quote") +
+`(require 'ol-eww)`; `init-evil.el` adds `eww` to `evil-collection-mode-list`.
+
+Implements: cavekit-browsing.md R1–R5 (+ notetaking R1 web templates, foundation
+R3 evil eww). Build tasks: T-001..T-003 (build-site-browsing.md). Feature module:
+`init-browsing.el`; feature `features/browsing.nix` (pkg `link-hint`). GUI-only;
+eww/Kagi/link-hint/capture pending `home-manager switch` + GUI.

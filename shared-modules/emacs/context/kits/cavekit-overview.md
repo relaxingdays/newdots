@@ -29,7 +29,7 @@ tmux-style window prefix with `C-hjkl` nav, and a `,` localleader.
 | tooling | cavekit-tooling.md | vterm, workspaces (tabspaces + tab-bar) | Built | 2 |
 | ui-presentation | cavekit-ui-presentation.md | display-buffer rules: capture floating pane, help side window, magit full-frame, vterm same-window, bottom popups | Built · R2 re-polished (DRAFT) | 6 |
 | visuals | cavekit-visuals.md | typography (JetBrains Mono 14pt), org-modern (+ variable-pitch prose) | Built | 2 |
-| browsing | cavekit-browsing.md | eww-only browsing (Kagi search, SPC ", link-hint, evil, capture-from-page) | DRAFT | 5 |
+| browsing | cavekit-browsing.md | eww-only browsing (Kagi search, SPC ", link-hint, evil, capture-from-page) | Built | 5 |
 
 ## Cross-Reference Map
 | Domain A | Interacts With | Interaction Type |
