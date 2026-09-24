@@ -16,10 +16,12 @@
       "claude-code"
       "codex"
       "miniconda"
+      "zed"
 
       #Productivity
       "zoom"
       "notion"
+      "obsidian"
 
       #Utility
       "balenaetcher"
@@ -45,6 +47,7 @@
       "blackhole-64ch"
       "ik-product-manager"
       "kilohearts-installer"
+      "audacity"
 
       #Another Chromium browser (just in case)
       "helium-browser"

@@ -1,6 +1,6 @@
 ---
 created: "2026-09-16"
-last_edited: "2026-09-16"
+last_edited: "2026-09-25"
 ---
 
 # Build Site — Browsing (eww-only)
@@ -25,7 +25,7 @@ last_edited: "2026-09-16"
 
 ### Cross-cutting constraints
 - **eww-only:** no xwidget/WebKit, no adblock machinery. `browsing` declares only `link-hint`; everything else is built-in (eww, ol-eww, browse-url).
-- **F-001 compile-safe:** leader leaf (`SPC "`) via the `my/leader-set` FUNCTION inside `(with-eval-after-load 'init-evil ...)`; in-buffer keys via `define-key` on `eww-mode-map`.
+- **F-001 compile-safe:** leader leaf (`SPC "`) via the `my/leader-set` FUNCTION inside `(with-eval-after-load 'init-evil ...)`; in-buffer eww keys via the `general-define-key` macro (state-aware, `:keymaps 'eww-mode-map`) — the same autoloaded macro `my/leader-set` wraps, so it is F-001-safe (F-002 reconciliation: impl uses `general-define-key`, not raw `define-key`, so visual-state `c` on a region drives the quote path and the binding integrates with evil-collection-eww).
 - **Soft link:** T-001's capture command fires `org-capture` into the web template T-002 defines (both land this cycle; separate files → no hard blocker). T-003 is an independent one-line edit.
 
 ### Validation (sandbox vs deferred)

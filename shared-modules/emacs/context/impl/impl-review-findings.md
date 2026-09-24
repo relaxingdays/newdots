@@ -1,7 +1,17 @@
 ---
 created: "2026-09-14"
-last_edited: "2026-09-14"
+last_edited: "2026-09-25"
 ---
+
+# Review Findings — build-site-browsing.md (/ck:check 2026-09-25)
+
+Verdict: **APPROVE** — coverage 19/19 (100%), 0 P0/P1/P2, 2 P3 (cosmetic). Verifier: 0 stub/partial, no falsely-complete. No scope-bleed, no over-build (eww-only honored).
+
+| Finding | Severity | File | Status |
+|---------|----------|------|--------|
+| B-001: redundant `(org-store-link nil)` in `my/eww-capture` — org-capture also auto-stores `%a`; comment overstated necessity | P3 | emacs/lisp/init-browsing.el:47 | FIXED (comment reworded; defensive call kept — idempotent) |
+| B-002: plan text said `define-key on eww-mode-map`; impl uses `general-define-key` (better, F-001-permitted) | P3 | context/plans/build-site-browsing.md | FIXED (plan wording reconciled) |
+| B-003: R5 left `f`/`c` vs evil-collection-eww precedence implicit (resolves deterministically — browsing wins in both load orders) | P3 (kit gap) | context/kits/cavekit-browsing.md R5 | FIXED (added explicit R5 AC + Changes note) |
 
 # Review Findings — build-site-features.md (/ck:check)
 

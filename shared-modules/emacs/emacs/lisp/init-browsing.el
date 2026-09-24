@@ -49,7 +49,9 @@ capture the page as a link entry (\"web link\").  The stored link (URL + title)
 comes from `ol-eww'.  Capture returns to eww on finalize via the ui-popups
 capture pane (cavekit-ui-presentation.md R2)."
   (interactive)
-  (org-store-link nil)                    ; ol-eww: push this page's URL + title
+  ;; Explicit ol-eww store (org-capture also auto-stores `%a' from this buffer;
+  ;; kept as belt-and-suspenders so the URL + title link is always present).
+  (org-store-link nil)
   (org-capture nil (if (use-region-p) "wq" "wl")))
 
 ;; `SPC "' turns the current window into eww.  Self-registered via the

@@ -1,0 +1,102 @@
+<h2>UI presentation — how each surface will appear</h2>
+<p>Rough wireframes in your Catppuccin Mocha palette. Focus on <b>placement &amp; framing</b>, not exact colors/spacing. Each box is one Emacs frame.</p>
+
+<style>
+  .ui-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin-top:12px; }
+  .cap { font-weight:600; margin:2px 0 6px; color:#cdd6f4; }
+  .cap small { color:#9399b2; font-weight:400; }
+  .ef { background:#1e1e2e; border:1px solid #45475a; border-radius:8px; overflow:hidden;
+        color:#cdd6f4; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px;
+        height:190px; display:flex; flex-direction:column; position:relative; }
+  .ef .buf { flex:1; padding:8px 10px; line-height:1.5; overflow:hidden; }
+  .ef .ml { background:#181825; color:#a6adc8; padding:3px 10px; font-size:10px; border-top:1px solid #313244; }
+  .row { flex:1; display:flex; min-height:0; }
+  .dim { color:#585b70; }
+  .mv { color:#cba6f7; } .bl { color:#89b4fa; } .gr { color:#a6e3a1; } .rd { color:#f38ba8; }
+  .yl { color:#f9e2af; } .ov { color:#6c7086; }
+</style>
+
+<div class="ui-grid">
+
+  <!-- org-capture: centered child-frame -->
+  <div>
+    <div class="cap">org-capture <small>— centered floating child-frame (SPC o c)</small></div>
+    <div class="ef">
+      <div class="buf dim">notes.org<br>* Project ideas<br>** …<br>*** …<br>text text text</div>
+      <div class="ml dim">notes.org  Org  L12</div>
+      <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center;">
+        <div style="width:66%; background:#313244; border:1px solid #cba6f7; border-radius:8px; box-shadow:0 10px 34px rgba(0,0,0,.55);">
+          <div style="padding:6px 10px; border-bottom:1px solid #45475a;" class="mv">CAPTURE — inbox.org (Tasks)</div>
+          <div style="padding:10px;">* TODO buy milk<span class="mv">▊</span><br><span class="ov">&nbsp;&nbsp;[2026-09-16 Tue]</span></div>
+          <div style="padding:6px 10px; font-size:10px;" class="ov">C-c C-c store · C-c C-k cancel</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- help: right side window -->
+  <div>
+    <div class="cap">Help / helpful / describe-* <small>— right side window ~80w</small></div>
+    <div class="ef">
+      <div class="row">
+        <div class="buf" style="flex:1;">init-keybinds.el<br><span class="mv">(defun</span> my/leader-set …<br><span class="ov">;; SPC h f here</span></div>
+        <div class="buf" style="width:44%; background:#181825; border-left:1px solid #45475a;">
+          <span class="bl">*helpful: save-buffer*</span><br>
+          <span class="ov">save-buffer is an interactive<br>compiled function…</span><br><br>
+          <span class="ov">Signature: (save-buffer …)</span>
+        </div>
+      </div>
+      <div class="ml">init-keybinds.el │ *helpful*  (side)</div>
+    </div>
+  </div>
+
+  <!-- magit: full frame -->
+  <div>
+    <div class="cap">magit-status <small>— full-frame (SPC g g), restores layout on quit</small></div>
+    <div class="ef">
+      <div class="buf">
+        <span class="gr">Head:</span> main  keybinds scheme<br>
+        <span class="gr">Merge:</span> origin/main<br><br>
+        <span class="rd">Unstaged changes (2)</span><br>
+        &nbsp;modified&nbsp;&nbsp;init-keybinds.el<br>
+        &nbsp;modified&nbsp;&nbsp;init-org.el<br>
+        <span class="gr">Staged changes (1)</span><br>
+        &nbsp;modified&nbsp;&nbsp;init-evil.el
+      </div>
+      <div class="ml">magit: emacs-config — fills the whole frame</div>
+    </div>
+  </div>
+
+  <!-- vterm: current window becomes terminal -->
+  <div>
+    <div class="cap">vterm (SPC ') <small>— the current window turns into a terminal</small></div>
+    <div class="ef">
+      <div class="row">
+        <div class="buf" style="flex:1;">flake.nix<br>{ inputs … }</div>
+        <div class="buf" style="flex:1; background:#11111b; border-left:2px solid #a6e3a1;">
+          <span class="ov" style="font-size:9px;">↳ this window WAS a buffer, now vterm</span><br>
+          <span class="gr">~/dotfiles ❯</span> home-manager switch<br>
+          <span class="ov">building…</span> <span class="mv">▊</span>
+        </div>
+      </div>
+      <div class="ml">right window → vterm (fish) · no popup</div>
+    </div>
+  </div>
+
+  <!-- bottom popups -->
+  <div style="grid-column:1 / -1;">
+    <div class="cap">Bottom popups <small>— *compilation*, *Messages*/*Warnings*, embark-collect, grep, xref (~30%, no focus-steal, q to dismiss)</small></div>
+    <div class="ef" style="height:170px;">
+      <div class="buf" style="flex:1;">lang-nix.nix<br>{ enable = true; … }</div>
+      <div style="height:38%; background:#181825; border-top:1px solid #45475a; padding:8px 10px;">
+        <span class="yl">*compilation*</span><br>
+        <span class="ov">nix flake check — running…</span><br>
+        <span class="gr">✓ 12 checks passed</span> &nbsp;<span class="ov" style="font-size:10px;">— press q to dismiss</span>
+      </div>
+      <div class="ml">lang-nix.nix │ popup docked bottom</div>
+    </div>
+  </div>
+
+</div>
+
+<p style="margin-top:16px; color:#9399b2;">React in the terminal: does each surface's placement look right, or adjust one (capture frame size, help width, which buffers dock at the bottom, etc.)?</p>

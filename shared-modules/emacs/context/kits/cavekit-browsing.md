@@ -1,6 +1,6 @@
 ---
 created: "2026-09-16"
-last_edited: "2026-09-16"
+last_edited: "2026-09-25"
 complexity: medium
 ---
 
@@ -79,6 +79,7 @@ note/bookmark a page without leaving browsing. Because eww is text, both are nat
 - [ ] `SPC "` → open eww (R1). A which-key label describes it.
 - [ ] In eww buffers: a key follows links via `link-hint` (R2), and a key captures the page/selection (R4). These are registered by this feature (leader leaves via `my/leader-set`; in-buffer keys in `eww-mode-map`), compile-safe, no-op without evil where a leader key is used.
 - [ ] All registrations use the compile-safe FUNCTION pattern (F-001 rule).
+- [ ] Where a browsing eww key (`f`/`c`) collides with an `evil-collection-eww` binding on `eww-mode-map`, the browsing feature's binding deterministically wins: because the browsing in-buffer registration is nested under `(with-eval-after-load 'init-evil ...)`, it always runs *after* evil-collection's eww setup (registered during the evil feature's own load), in both module load orders — so the override is not a race.
 **Dependencies:** [keybinds](cavekit-keybinds.md) R1 (leader taxonomy), [foundation](cavekit-foundation.md) R3 (evil `my/leader-set`).
 
 ## Out of Scope
@@ -104,3 +105,11 @@ note/bookmark a page without leaving browsing. Because eww is text, both are nat
   link-hint keyboard following, evil eww integration, and capture-from-page via org web
   templates). xwidget/WebKit and adblock deliberately excluded (eww is JS-free / ad-light);
   JS web-apps stay external. Kagi-in-eww rendering flagged verify-at-runtime.
+
+## Changes
+- 2026-09-25: Added R5 acceptance criterion making the `f`/`c` vs `evil-collection-eww`
+  binding precedence explicit (browsing wins deterministically via the
+  `with-eval-after-load 'init-evil` nesting) — discovered during `/ck:check` inspection
+  (finding: R5 precedence was implicit). Guards against a future load-order refactor
+  silently regressing `f`/`c` to evil-collection defaults. No code change needed; the
+  implementation already satisfies it.

@@ -2,6 +2,7 @@
 {
   programs.nixcord.vesktop = {
     enable = true;
+    equicord.enable = true;
   };
 
   imports = [
