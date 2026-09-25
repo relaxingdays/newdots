@@ -19,10 +19,6 @@
         run = [ "move-node-to-workspace 4" ];
       }
       {
-        "if".app-id = "org.gnu.Emacs";
-        run = [ "move-node-to-workspace 5" ];
-      }
-      {
         "if".app-id = "dev.vencord.vesktop";
         run = [ "move-node-to-workspace 6" ];
       }
@@ -50,6 +46,18 @@
       {
         "if".app-id = "notion.id";
         run = [ "move-node-to-workspace n" ];
+      }
+      {
+        "if".app-id = "md.obsidian";
+        run = [ "move-node-to-workspace n" ];
+      }
+      {
+        "if".app-id = "org.gnu.Emacs";
+        run = [ "move-node-to-workspace n" ];
+      }
+      {
+        "if".app-id = "com.obsproject.obs-studio";
+        run = [ "move-node-to-workspace o" ];
       }
     ];
   };

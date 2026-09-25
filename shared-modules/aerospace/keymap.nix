@@ -28,6 +28,7 @@
     alt-d = "workspace d";
     alt-t = "workspace t";
     alt-n = "workspace n";
+    alt-o = "workspace o";
 
     alt-shift-1 = [ "move-node-to-workspace 1" "workspace 1" ];
     alt-shift-2 = [ "move-node-to-workspace 2" "workspace 2" ];
@@ -43,6 +44,7 @@
     alt-shift-d = [ "move-node-to-workspace d" "workspace d" ];
     alt-shift-t = [ "move-node-to-workspace t" "workspace t" ];
     alt-shift-n = [ "move-node-to-workspace n" "workspace n" ];
+    alt-shift-o = [ "move-node-to-workspace o" "workspace o" ];
 
   };
 }
