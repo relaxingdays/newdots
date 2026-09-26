@@ -96,6 +96,28 @@
           inherit inputs self;
         };
       };
+      Trust = nix-darwin.lib.darwinSystem {
+        modules = [
+          ./hosts/Trust/configuration.nix
+          home-manager.darwinModules.home-manager
+          {
+	nixpkgs.hostPlatform = "aarch64-darwin";
+            home-manager = {
+              useGlobalPkgs = true;
+              useUserPackages = true;
+              users."${username}" = import ./hosts/Trust/home.nix;
+              backupFileExtension = "backup"; #Since using outOfStoreSymlink
+              extraSpecialArgs = {
+                inherit self username inputs;
+              };
+            };
+          }
+        ];
+        specialArgs = {
+          username = "${username}";
+          inherit inputs self;
+        };
+      };
     };
     nixosConfigurations = {
       Love = nixpkgs.lib.nixosSystem {
