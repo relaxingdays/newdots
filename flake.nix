@@ -54,9 +54,17 @@
       inputs.home-manager.follows = "home-manager";
     };
 
+    llm-agents = {
+      url = "github:numtide/llm-agents.nix";
+    };
+
     emacs-overlay = {
       url = "github:nix-community/emacs-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    sidra = {
+      url = "github:wimpysworld/sidra";
     };
   };
 

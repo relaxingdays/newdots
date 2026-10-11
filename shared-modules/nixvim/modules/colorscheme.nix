@@ -1,6 +1,7 @@
 { pkgs, ... }:
 {
   programs.nixvim = {
+    /*
     extraPlugins = [
       (pkgs.vimUtils.buildVimPlugin {
         pname = "compline-nvim";
@@ -22,8 +23,12 @@
         '';
       })
     ];
+    */
 
-    #colorschemes.vague.enable = true;
-    colorscheme = "compline";
+    colorschemes.catppuccin = {
+      enable = true;
+      settings.flavour = "mocha";
+    };
+    #colorscheme = "compline";
   };
 }

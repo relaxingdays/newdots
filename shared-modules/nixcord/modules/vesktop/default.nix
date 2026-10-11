@@ -2,6 +2,7 @@
 {
   programs.nixcord.vesktop = {
     enable = true;
+    useSystemVencord = false;
   };
 
   imports = [
@@ -9,6 +10,6 @@
     ./plugins/callTimer.nix
     ./plugins/expressionCloner.nix
     ./plugins/messageLogger.nix
-    ./plugins/questify.nix
+    #./plugins/questify.nix
   ];
 }

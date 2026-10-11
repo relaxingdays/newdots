@@ -10,6 +10,7 @@
     qbittorrent
     openutau
     anki-bin
+    devenv
     (nerd-fonts.jetbrains-mono)
   ];
 }

@@ -15,5 +15,6 @@
     ./modules/extensions.nix
     ./modules/mods.nix
     ./modules/others.nix
+    ./modules/spaces.nix
   ];
 }

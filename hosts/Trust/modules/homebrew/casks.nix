@@ -10,6 +10,7 @@
       "ubersicht"
       "raycast"
       "hammerspoon"
+      "vorssaint"
 
       #Development
       "intellij-idea"
@@ -28,7 +29,6 @@
       "proton-drive"
 
       #Multimedia
-      "spotify"
       "calibre"
       "gimp"
       "obs"
@@ -54,6 +54,9 @@
 
       #Research (EE)
       "zotero"
+
+      #Games
+      "steam"
     ];
   };
 }

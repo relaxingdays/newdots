@@ -20,6 +20,8 @@
     ../../shared-modules/nixcord
     ../../shared-modules/vscodium
     ../../shared-modules/btop
+    ../../shared-modules/sidra
+    ../../shared-modules/games/prismlauncher
     #./modules/mullvad.nix
     ./modules/homepackages.nix
     ./modules/fastfetch.nix

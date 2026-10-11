@@ -7,7 +7,7 @@
     enableFishIntegration = true;
 
     settings = {
-      theme = "compline";
+      theme = "Catppuccin Mocha";
       macos-titlebar-style = "hidden";
       font-family = "JetBrainsMono NFM Regular";
       font-size = 18;
