@@ -1,0 +1,6 @@
+{ ... }:
+{
+  programs.libreoffice = {
+    enable = true;
+  };
+}

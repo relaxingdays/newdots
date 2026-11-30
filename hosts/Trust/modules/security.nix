@@ -5,4 +5,7 @@
     touchIdAuth = true;
     reattach = true;  # CRITICAL: enables Touch ID in tmux/screen
   };
+  security.pki.certificateFiles = [
+    ./fortinet-ca.pem
+  ];
 }

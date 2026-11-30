@@ -18,11 +18,13 @@
       "codex"
       "miniconda"
       "zed"
+      "insomnia"
 
       #Productivity
       "zoom"
       "notion"
       "obsidian"
+      "libreoffice-still"
 
       #Utility
       "balenaetcher"
@@ -33,6 +35,7 @@
       "gimp"
       "obs"
       "vrew"
+      "effectcraft"
 
       #Privacy
       "mullvad-vpn"
@@ -44,7 +47,6 @@
       "splice"
       "plugdata"
       "izotope-product-portal"
-      "blackhole-64ch"
       "ik-product-manager"
       "kilohearts-installer"
       "audacity"
@@ -57,6 +59,9 @@
 
       #Games
       "steam"
+      "lunar-client"
+      "legcord"
+      "osu"
     ];
   };
 }
