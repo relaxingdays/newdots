@@ -29,6 +29,7 @@
       #Utility
       "balenaetcher"
       "proton-drive"
+      "bose-updater"
 
       #Multimedia
       "calibre"
@@ -41,6 +42,7 @@
       "mullvad-vpn"
 
       #Music prod
+      "ableton-live-suite"
       "ableton-live-standard"
       "reaper"
       "spitfire-audio"
